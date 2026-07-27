@@ -223,20 +223,33 @@ async def get_user_stats(user_id: str = Depends(get_current_user_id)):
         total_movements = sum(c.get("movement_count", 0) for c in classes)
 
         # Classes this week/month (simplified - would need proper date filtering)
-        from datetime import datetime, timedelta
-        now = datetime.utcnow()
+        from datetime import datetime, timedelta, timezone
+        # Timezone-aware UTC "now" so comparisons with parsed (aware) timestamps
+        # don't raise "can't compare offset-naive and offset-aware datetimes".
+        now = datetime.now(timezone.utc)
         week_ago = now - timedelta(days=7)
         month_ago = now - timedelta(days=30)
 
-        classes_this_week = len([
-            c for c in classes
-            if datetime.fromisoformat(c["created_at"].replace('Z', '+00:00')) > week_ago
-        ])
+        def _parse_created_at(row):
+            """Safely parse a row's created_at into an aware UTC datetime; return
+            None if missing/malformed so a single bad row can't 500 the whole
+            stats endpoint."""
+            raw = row.get("created_at")
+            if not raw:
+                return None
+            try:
+                parsed = datetime.fromisoformat(str(raw).replace('Z', '+00:00'))
+            except (ValueError, TypeError):
+                return None
+            # Normalize naive timestamps to UTC so all comparisons are aware.
+            if parsed.tzinfo is None:
+                parsed = parsed.replace(tzinfo=timezone.utc)
+            return parsed
 
-        classes_this_month = len([
-            c for c in classes
-            if datetime.fromisoformat(c["created_at"].replace('Z', '+00:00')) > month_ago
-        ])
+        parsed_dates = [d for d in (_parse_created_at(c) for c in classes) if d is not None]
+
+        classes_this_week = len([d for d in parsed_dates if d > week_ago])
+        classes_this_month = len([d for d in parsed_dates if d > month_ago])
 
         # Get preferences for favorite movements
         prefs_result = supabase.table("user_preferences").select("*").eq("user_id", user_id).execute()

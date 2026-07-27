@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate, Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { WakingUpScreen } from '../components/WakingUpScreen';
 
 export function Login() {
   const location = useLocation();
@@ -11,8 +12,35 @@ export function Login() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const { login } = useAuth();
+  const {
+    login,
+    backendStatus,
+    backendWakeElapsedMs,
+    backendWakeBudgetMs,
+    retryBackend,
+  } = useAuth();
   const navigate = useNavigate();
+
+  // If a login attempt triggered a backend cold start, show the waking screen
+  // rather than leaving the button stuck on "Signing in…".
+  if (loading && backendStatus === 'waking') {
+    return (
+      <WakingUpScreen
+        elapsedMs={backendWakeElapsedMs}
+        budgetMs={backendWakeBudgetMs}
+      />
+    );
+  }
+  if (backendStatus === 'unreachable') {
+    return (
+      <WakingUpScreen
+        elapsedMs={backendWakeElapsedMs}
+        budgetMs={backendWakeBudgetMs}
+        failed
+        onRetry={retryBackend}
+      />
+    );
+  }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
