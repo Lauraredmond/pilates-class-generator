@@ -48,11 +48,26 @@ jobs:
           python-version: "3.11"
           cache: "pip"
           cache-dependency-path: backend/requirements.txt
+      - name: Resolve production requirements (matches Render build)
+        # Render builds from requirements-production.txt. Resolving it here catches
+        # dependency conflicts (e.g. fastapi vs starlette) BEFORE they break the deploy.
+        run: pip install --dry-run -r requirements-production.txt
       - name: Install
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
           pip install pytest
+      - name: App import smoke test
+        # Importing api.main is what `uvicorn api.main:app` does at boot. Catches
+        # fastapi/starlette API-breakage that unit tests miss. Dummy env vars so
+        # config loads; we only care that the import itself succeeds.
+        env:
+          SUPABASE_URL: "https://example.supabase.co"
+          SUPABASE_KEY: "dummy"
+          SUPABASE_ANON_KEY: "dummy"
+          OPENAI_API_KEY: "dummy"
+          REDIS_URL: "redis://localhost:6379"
+        run: python -c "import api.main; print('api.main imported OK')"
       - name: Unit tests
         # Only test_class_builder.py is self-contained. Excluded:
         #  - test_integration.py: needs a live DB + Redis + secrets
