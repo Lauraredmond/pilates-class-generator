@@ -49,9 +49,7 @@ class SupabaseMusicSource(MusicSource):
         'files.freepd.com',
         'cdn.freepd.com',
         'archive.org',  # Internet Archive for public domain classical music
-        's3.us-east-1.amazonaws.com',  # AWS S3 bucket for self-hosted tracks
-        's3.amazonaws.com',  # General AWS S3 domain
-        'amazonaws.com',  # AWS domain (covers all regions)
+        # AWS S3 removed after migration to Supabase Storage (Dec 2026)
         'supabase.co',  # Supabase Storage (matches any <project>.supabase.co)
         'pixabay.com',  # Pixabay CDN (some tracks hosted there)
         'cdn.pixabay.com',

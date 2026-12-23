@@ -56,10 +56,9 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
 
   // CRITICAL: Skip service worker for external media resources
-  // Let browser handle S3 videos, S3 music, archive.org music, cast SDK directly
+  // Let browser handle Supabase/archive.org media, cast SDK directly
+  // (AWS S3 removed after migration to Supabase Storage, Dec 2026)
   if (
-    url.hostname.includes('s3.amazonaws.com') ||
-    url.hostname.includes('s3.us-east-1.amazonaws.com') ||
     url.hostname.includes('archive.org') ||
     url.hostname.includes('ia802809.us.archive.org') ||
     url.hostname.includes('gstatic.com') || // Cast SDK
