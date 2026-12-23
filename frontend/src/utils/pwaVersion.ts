@@ -39,16 +39,31 @@ export function checkAppVersion(): boolean {
     if (storedVersion !== APP_VERSION) {
       logger.info(`[PWA Version Check] Version changed: ${storedVersion} → ${APP_VERSION}`);
 
-      // Clear all localStorage EXCEPT version (to avoid infinite loop)
+      // Reload-loop guard: if a stale home-screen bundle keeps reporting an old
+      // APP_VERSION, we could otherwise clear tokens → reload → still-stale
+      // bundle → clear again, presenting as a hang / flicker / forced re-login
+      // loop. sessionStorage is per-launch and NOT served from the aggressive
+      // PWA JS cache, so it reliably breaks the loop after one reload attempt.
+      const RELOAD_GUARD_KEY = 'app_version_reload_attempted';
+      const alreadyReloaded = sessionStorage.getItem(RELOAD_GUARD_KEY) === APP_VERSION;
+
+      // Clear auth/app localStorage EXCEPT version (to avoid infinite loop).
+      // Preserve the medical disclaimer acceptance so a version bump doesn't
+      // bounce the user back to the disclaimer gate unnecessarily.
+      const PRESERVE_KEYS = new Set([
+        VERSION_KEY,
+        'medical_disclaimer_accepted',
+        'medical_disclaimer_accepted_date',
+      ]);
       const keysToRemove: string[] = [];
       for (let i = 0; i < localStorage.length; i++) {
         const key = localStorage.key(i);
-        if (key && key !== VERSION_KEY) {
+        if (key && !PRESERVE_KEYS.has(key)) {
           keysToRemove.push(key);
         }
       }
 
-      // Remove all keys except version
+      // Remove all keys except preserved ones
       keysToRemove.forEach(key => {
         logger.debug(`[PWA Version Check] Clearing localStorage key: ${key}`);
         localStorage.removeItem(key);
@@ -57,15 +72,18 @@ export function checkAppVersion(): boolean {
       // Store new version
       localStorage.setItem(VERSION_KEY, APP_VERSION);
 
-      // Force reload to bust JavaScript cache
-      // (Only if not first launch - avoid reload loop)
-      if (storedVersion !== null) {
-        logger.info('[PWA Version Check] Forcing reload to bust cache...');
+      // Force reload to bust JavaScript cache, but ONLY once per version and
+      // only if this isn't the very first launch. If we already attempted a
+      // reload for this version this session, do NOT reload again — the bundle
+      // is what it is; reloading again would just loop.
+      if (storedVersion !== null && !alreadyReloaded) {
+        logger.info('[PWA Version Check] Forcing reload to bust cache (one-time)...');
+        sessionStorage.setItem(RELOAD_GUARD_KEY, APP_VERSION);
         window.location.reload();
         return false; // Version changed, reloading
       }
 
-      return true; // First launch, no reload needed
+      return true; // First launch or already reloaded once - proceed, no reload
     }
 
     // Same version, no action needed

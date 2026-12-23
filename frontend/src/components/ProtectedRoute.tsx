@@ -1,12 +1,33 @@
 import { Navigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { WakingUpScreen } from './WakingUpScreen';
 
 interface ProtectedRouteProps {
   children: React.ReactNode;
 }
 
 export function ProtectedRoute({ children }: ProtectedRouteProps) {
-  const { user, loading } = useAuth();
+  const {
+    user,
+    loading,
+    backendStatus,
+    backendWakeElapsedMs,
+    backendWakeBudgetMs,
+    retryBackend,
+  } = useAuth();
+
+  // Backend is cold-starting (free-tier sleep) or never came up — show the
+  // friendly waking screen instead of a spinner that looks broken.
+  if (backendStatus === 'waking' || backendStatus === 'unreachable') {
+    return (
+      <WakingUpScreen
+        elapsedMs={backendWakeElapsedMs}
+        budgetMs={backendWakeBudgetMs}
+        failed={backendStatus === 'unreachable'}
+        onRetry={retryBackend}
+      />
+    );
+  }
 
   if (loading) {
     return (

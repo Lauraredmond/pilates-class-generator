@@ -2,9 +2,22 @@
 // Battery-friendly caching strategy with smart invalidation
 // v2: Fixed external media resource handling (S3, archive.org, Supabase)
 
-const CACHE_NAME = 'bassline-v2';
-const ASSETS_CACHE = 'bassline-assets-v2';
-const API_CACHE = 'bassline-api-v2';
+const CACHE_NAME = 'bassline-v3';
+const ASSETS_CACHE = 'bassline-assets-v3';
+const API_CACHE = 'bassline-api-v3';
+
+// Max time the SW will wait on a network API fetch before falling back to
+// cache. Without this, a stalled socket (common on cold-start / flaky mobile)
+// leaves the auth request hanging, which wedges the app's loading gate.
+const API_FETCH_TIMEOUT_MS = 20000;
+
+// fetch() with an abort-based timeout so a stalled network request rejects
+// instead of hanging forever.
+function fetchWithTimeout(request, timeoutMs) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  return fetch(request, { signal: controller.signal }).finally(() => clearTimeout(timer));
+}
 
 // Critical app shell (cached immediately)
 const APP_SHELL = [
@@ -59,7 +72,7 @@ self.addEventListener('fetch', (event) => {
   // Strategy 1: Network-first for API calls (fresh data priority)
   if (url.pathname.startsWith('/api/')) {
     event.respondWith(
-      fetch(request)
+      fetchWithTimeout(request, API_FETCH_TIMEOUT_MS)
         .then(response => {
           // Cache successful API responses (short TTL)
           if (response.ok) {
@@ -74,9 +87,17 @@ self.addEventListener('fetch', (event) => {
           }
           return response;
         })
-        .catch(() => {
-          // Fallback to cache if offline
-          return caches.match(request);
+        .catch(async () => {
+          // Network failed or timed out. Fall back to a cached copy if we have
+          // one; otherwise return a clean 504 so the app's fetch rejects
+          // promptly (and its own timeout/error handling runs) instead of
+          // hanging on a stalled request.
+          const cached = await caches.match(request);
+          if (cached) return cached;
+          return new Response(
+            JSON.stringify({ detail: 'Network timeout - please try again' }),
+            { status: 504, headers: { 'Content-Type': 'application/json' } }
+          );
         })
     );
     return;

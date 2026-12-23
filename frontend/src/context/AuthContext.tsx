@@ -1,8 +1,15 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import axios from 'axios';
 import { logger } from '../utils/logger';
+import { isBackendWarm, waitForBackend, WAKE_BUDGET_MS } from '../utils/backendWake';
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+
+// Timeout for auth requests. The backend runs on Render free tier which can
+// cold-start (30-60s), but without ANY timeout a stalled socket leaves the
+// `loading` gate stuck forever and the app hangs on the spinner (especially in
+// the PWA / home-screen shell where the service worker can stall the fetch).
+const AUTH_TIMEOUT_MS = 30000;
 
 interface User {
   id: string;
@@ -37,9 +44,18 @@ interface RegistrationData {
   accepted_beta_terms_at?: string;
 }
 
+// Backend cold-start lifecycle. On the free Render tier the server sleeps after
+// idle and takes 30-60s to boot; the UI uses this to show a "waking up" screen
+// instead of a dead spinner.
+type BackendStatus = 'checking' | 'waking' | 'ready' | 'unreachable';
+
 interface AuthContextType {
   user: User | null;
   loading: boolean;
+  backendStatus: BackendStatus;
+  backendWakeElapsedMs: number;
+  backendWakeBudgetMs: number;
+  retryBackend: () => void;
   login: (email: string, password: string) => Promise<void>;
   register: (data: RegistrationData) => Promise<void>;
   logout: () => void;
@@ -54,6 +70,14 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
+  const [backendStatus, setBackendStatus] = useState<BackendStatus>('checking');
+  const [backendWakeElapsedMs, setBackendWakeElapsedMs] = useState(0);
+  // Bumped to re-trigger the mount-time backend check after a failure.
+  const [retryNonce, setRetryNonce] = useState(0);
+  const retryBackend = () => {
+    setLoading(true);
+    setRetryNonce((n) => n + 1);
+  };
 
   // Get stored tokens
   const getAccessToken = () => localStorage.getItem('access_token');
@@ -109,7 +133,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
             const response = await axios.post(`${API_BASE_URL}/api/auth/refresh`, {
               refresh_token: refresh
-            });
+            }, { timeout: AUTH_TIMEOUT_MS });
 
             const { access_token, refresh_token } = response.data;
             setTokens(access_token, refresh_token);
@@ -159,11 +183,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const response = await axios.get(`${API_BASE_URL}/api/auth/me`, {
         headers: {
           Authorization: `Bearer ${token}`
-        }
+        },
+        timeout: AUTH_TIMEOUT_MS
       });
 
       setUser(response.data);
-      setLoading(false);
     } catch (error: any) {
       // If token is invalid, try to refresh
       if (error.response?.status === 401) {
@@ -173,31 +197,85 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           // Refresh failed, clear auth (silently - this is expected behavior)
           clearTokens();
           setUser(null);
-          setLoading(false);
         }
       } else {
-        // Suppress errors during initial auth check (expected when not logged in)
-        // Only log if it's a true server error (5xx)
-        if (error.response?.status >= 500) {
-          logger.error('Server error fetching user:', error);
+        // Timeout / network / server errors: don't wedge the app. Log true
+        // server errors (5xx) and timeouts; leave any existing user in place.
+        if (error.code === 'ECONNABORTED' || error.response?.status >= 500) {
+          logger.error('Error fetching user (timeout or server error):', error);
         }
-        setLoading(false);
       }
+    } finally {
+      // ALWAYS release the loading gate. Previously a stalled request left
+      // `loading` true forever, hanging the ProtectedRoute spinner.
+      setLoading(false);
     }
   };
 
-  // Check authentication on mount
+  // Check authentication on mount. Before hitting authenticated endpoints, make
+  // sure the backend is actually awake — on the free Render tier it sleeps and
+  // takes 30-60s to cold-start. Probing the unauthenticated /health endpoint
+  // first lets us show a "waking up" screen instead of hanging the auth call.
   useEffect(() => {
-    fetchCurrentUser();
-  }, []);
+    let cancelled = false;
+
+    const boot = async () => {
+      setBackendStatus('checking');
+      setBackendWakeElapsedMs(0);
+
+      // Fast path: already warm.
+      const warm = await isBackendWarm();
+      if (cancelled) return;
+
+      if (!warm) {
+        // Cold start — show the waking screen and poll until it comes up.
+        setBackendStatus('waking');
+        const woke = await waitForBackend((elapsed) => {
+          if (!cancelled) setBackendWakeElapsedMs(elapsed);
+        });
+        if (cancelled) return;
+
+        if (!woke) {
+          // Never came up within budget. Surface an unreachable state; the user
+          // can retry. Don't leave the app stuck on a spinner.
+          setBackendStatus('unreachable');
+          setLoading(false);
+          return;
+        }
+      }
+
+      setBackendStatus('ready');
+      await fetchCurrentUser();
+    };
+
+    boot();
+    return () => {
+      cancelled = true;
+    };
+    // Re-run when the user asks to retry after an unreachable backend.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [retryNonce]);
 
   // Login
   const login = async (email: string, password: string) => {
     try {
+      // If the backend is asleep (free-tier cold start), wake it first and show
+      // the waking screen, so the login POST doesn't just time out on a cold
+      // server. A warm backend makes this a fast no-op.
+      if (!(await isBackendWarm())) {
+        setBackendStatus('waking');
+        setBackendWakeElapsedMs(0);
+        const woke = await waitForBackend((elapsed) => setBackendWakeElapsedMs(elapsed));
+        setBackendStatus(woke ? 'ready' : 'unreachable');
+        if (!woke) {
+          throw new Error('The server is taking too long to respond. Please try again in a moment.');
+        }
+      }
+
       const response = await axios.post(`${API_BASE_URL}/api/auth/login`, {
         email,
         password
-      });
+      }, { timeout: AUTH_TIMEOUT_MS });
 
       const { access_token, refresh_token } = response.data;
       setTokens(access_token, refresh_token);
@@ -272,7 +350,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     try {
       const response = await axios.post(`${API_BASE_URL}/api/auth/refresh`, {
         refresh_token: refresh
-      });
+      }, { timeout: AUTH_TIMEOUT_MS });
 
       const { access_token, refresh_token } = response.data;
       setTokens(access_token, refresh_token);
@@ -323,6 +401,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const value = {
     user,
     loading,
+    backendStatus,
+    backendWakeElapsedMs,
+    backendWakeBudgetMs: WAKE_BUDGET_MS,
+    retryBackend,
     login,
     register,
     logout,
