@@ -60,7 +60,7 @@ dnspython==2.9.2
 
 # Uvicorn standard extras
 watchfiles==1.1.1
-websockets==15.0.1
+websockets==17.4
 uvloop==0.22.1
 httptools==0.7.1
 
