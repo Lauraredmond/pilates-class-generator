@@ -18,11 +18,6 @@ updates:
         update-types:
           - "minor"
           - "patch"
-    ignore:
-      # starlette 1.x is incompatible with fastapi 0.128.8 (requires starlette<1.0.0).
-      # Bumping it breaks the Render build. Keep on 0.49.x until fastapi is upgraded.
-      - dependency-name: "starlette"
-        versions: [">=1.0.0"]
     labels:
       - "dependencies"
       - "backend"
