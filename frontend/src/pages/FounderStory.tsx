@@ -56,16 +56,16 @@ export function FounderStory() {
           </h2>
           <div className="space-y-4 text-cream/80 text-lg leading-relaxed">
             <p>
-            When I was in school, I used to feel incredibly nervous on physical education (PE) days. Everyone in my class was really sporty – but I just wasn't. It wasn't something I could laugh off either. It was excruciatingly embarrassing for me, and I dreaded those days. Because sports were the only fitness channel offered in school, I gave up on all forms of exercise as soon as I left at 18.
+            When I was in school, I used to feel nervous on physical education (PE) days. Everyone in my class was really sporty – but I just wasn't. It wasn't something I could laugh off either. It was embarrassing for me, and I dreaded PE days. Because sports were the only fitness channel offered in school, I gave up on all forms of exercise as soon as I left at 18.
             </p>
             <p>
             Cut to age 19, when I had a rude awakening – I realised my fitness was starting to dwindle. I decided to do the unthinkable and join an institution I felt I had no business being in: I signed up for the college gym and tried a cardio class.
             </p>
             <p>
-            Over the weeks that followed, I fell in love with the fitness formats the gym had to offer. That step I took at 19 changed my life and laid the path for a lifelong love affair with exercise. I only wish I had discovered alternative methods earlier.
+            Over the weeks that followed, I fell in love with the fitness formats the gym had to offer. That step I took at 19 changed my life and laid the path for a lifelong appreciation for exercise. I only wish I had discovered alternative methods earlier.
             </p>
             <p>
-            It's for that reason I want to help others experience the transformative effects of exercise and movement – and discover that there's more than one way to fall in love with fitness.
+            It's for that reason I want to help others experience the transformative effects of exercise – and discover that there's more than one way to explore fitness.
             </p>
           </div>
 
@@ -100,22 +100,9 @@ export function FounderStory() {
           </div>
         </section>
 
-        {/* Section 4: The Future */}
+        {/* Section 4: Sign-off */}
         <section className="bg-gradient-to-br from-burgundy/60 to-burgundy-dark/60 backdrop-blur-sm rounded-2xl p-8 md:p-12 border border-cream/20 shadow-xl">
-          <h2 className="text-3xl font-semibold text-cream mb-6">
-            What's Next
-          </h2>
-          <div className="space-y-4 text-cream/80 text-lg leading-relaxed">
-            <p>
-            This is a Minimum Viable Product built to validate product–market fit.
-            I'm interested in expanding the platform with more granular instruction, including adaptive movement or programme modifications
-            for varying mobility levels, enhanced warm-ups and cool-downs, richer cueing visualisations, and clearer movement watch points.
-            </p>
-          </div>
           <div className="mt-8 text-center">
-            <p className="text-cream/60 italic">
-              With gratitude,
-            </p>
             <p className="text-2xl font-semibold text-cream mt-2">
               Laura Redmond
             </p>
@@ -132,13 +119,6 @@ export function FounderStory() {
       {/* Call to Action */}
       <div className="mt-16 text-center">
         <div className="inline-block bg-energy-gradient rounded-2xl p-8 shadow-2xl">
-          <h3 className="text-2xl font-bold text-cream mb-4">
-            Ready to Experience Bassline Pilates?
-          </h3>
-          <p className="text-cream/90 mb-6 max-w-xl">
-            Join fellow practitioners transforming their Pilates practise with intelligent,
-            personalised class generation.
-          </p>
           <a
             href="/class-builder"
             className="inline-block bg-cream text-burgundy-dark font-bold px-8 py-4 rounded-lg
