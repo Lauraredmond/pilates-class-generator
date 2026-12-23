@@ -13,7 +13,7 @@ export function FounderStory() {
           />
         </div>
         <h1 className="text-5xl font-bold text-cream mb-4 tracking-tight">
-          The Founder's Story
+          My Story
         </h1>
       </div>
 
@@ -24,6 +24,7 @@ export function FounderStory() {
             className="w-full rounded-lg shadow-2xl border border-cream/20"
             controls
             preload="auto"
+            poster="https://gntqrebxmpdjyuxztwww.supabase.co/storage/v1/object/public/videos/MarketingVideo3_poster.jpg"
             style={{ maxHeight: '600px' }}
           >
             <source
@@ -107,7 +108,7 @@ export function FounderStory() {
               Laura Redmond
             </p>
             <p className="text-cream/60 mt-1">
-              Founder, Bassline Pilates
+              Bassline Pilates
             </p>
             <p className="text-cream/40 text-sm mt-4">
               Version {APP_VERSION}
