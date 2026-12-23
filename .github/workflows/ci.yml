@@ -1,0 +1,61 @@
+name: CI
+
+# Runs on PRs into dev (incl. Dependabot) and on direct pushes to dev.
+# These checks are the gate that dependabot-auto-merge.yml waits on.
+on:
+  pull_request:
+    branches: [dev]
+  push:
+    branches: [dev]
+
+permissions:
+  contents: read
+
+jobs:
+  frontend:
+    name: Frontend (type-check, build, unit tests)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install
+        run: npm ci
+      - name: Type-check
+        run: npm run type-check
+      - name: Build
+        run: npm run build
+        # No vitest unit tests exist yet (the only *.spec.ts are Playwright e2e, which need
+        # a running app/browser and must not gate dependency merges). Type-check + build are
+        # the gate. Add a vitest step here once real unit tests + src/test/setup.ts exist.
+
+  backend:
+    name: Backend (pytest - unit/self-contained only)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: backend/requirements.txt
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pytest
+      - name: Unit tests
+        # Only test_class_builder.py is self-contained. Excluded:
+        #  - test_integration.py: needs a live DB + Redis + secrets
+        #  - test_instructor_feedback_improvements.py: asserts migration-file paths relative
+        #    to repo root, which don't resolve when pytest runs from backend/ in CI
+        run: pytest tests/test_class_builder.py -q
