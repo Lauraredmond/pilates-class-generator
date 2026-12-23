@@ -71,7 +71,7 @@
     "tailwind-merge": "^2.5.2",
     "tailwindcss-animate": "^1.0.7",
     "zod": "^4.6.6",
-    "zustand": "^4.5.7"
+    "zustand": "^5.1.0"
   },
   "devDependencies": {
     "@playwright/test": "^1.57.0",
