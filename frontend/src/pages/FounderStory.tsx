@@ -27,7 +27,7 @@ export function FounderStory() {
             style={{ maxHeight: '600px' }}
           >
             <source
-              src="https://informational-videos-basslinepilates.s3.us-east-1.amazonaws.com/MarketingVideo3.mp4"
+              src="https://gntqrebxmpdjyuxztwww.supabase.co/storage/v1/object/public/videos/MarketingVideo3.mp4"
               type="video/mp4"
             />
             Your browser does not support the video tag.
@@ -79,7 +79,7 @@ export function FounderStory() {
                 style={{ maxHeight: '600px' }}
               >
                 <source
-                  src="https://pilates-movement-videos.s3.us-east-1.amazonaws.com/FounderStoryVideo.mp4"
+                  src="https://gntqrebxmpdjyuxztwww.supabase.co/storage/v1/object/public/videos/FounderStoryVideo.mp4"
                   type="video/mp4"
                 />
                 Your browser does not support the video tag.

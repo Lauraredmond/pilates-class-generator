@@ -108,3 +108,6 @@ analytics/muscle_overlap_report_*.md
 # Ralph Loop State Files
 .claude/ralph-loop.local.md
 .claude/ralph-tasks/
+
+# Local media downloaded from S3 for migration — never commit (large, not source)
+AWS-S3-Contents/
