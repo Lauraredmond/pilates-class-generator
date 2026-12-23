@@ -1,0 +1,303 @@
+<title>Release Plan · dev → main</title>
+<style>
+  :root {
+    --ground: #f7f8fa;
+    --surface: #ffffff;
+    --surface-2: #f0f2f6;
+    --ink: #1b2230;
+    --ink-soft: #4a5468;
+    --ink-faint: #8a93a6;
+    --line: #dfe3ea;
+    --accent: #2b6cb0;
+    --accent-soft: #e4eef8;
+    --good: #2f855a;
+    --good-bg: #e6f3ec;
+    --warn: #b7791f;
+    --warn-bg: #faf0db;
+    --crit: #c53030;
+    --crit-bg: #fbe7e7;
+    --mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #11151c;
+      --surface: #1a2029;
+      --surface-2: #222a35;
+      --ink: #e8ecf3;
+      --ink-soft: #a9b2c3;
+      --ink-faint: #717c8f;
+      --line: #2c3542;
+      --accent: #6aa9e0;
+      --accent-soft: #1d3042;
+      --good: #68d391;
+      --good-bg: #16321f;
+      --warn: #e0b45c;
+      --warn-bg: #352b14;
+      --crit: #f08a8a;
+      --crit-bg: #3a1e1e;
+    }
+  }
+  :root[data-theme="light"] {
+    --ground: #f7f8fa; --surface: #ffffff; --surface-2: #f0f2f6;
+    --ink: #1b2230; --ink-soft: #4a5468; --ink-faint: #8a93a6; --line: #dfe3ea;
+    --accent: #2b6cb0; --accent-soft: #e4eef8;
+    --good: #2f855a; --good-bg: #e6f3ec; --warn: #b7791f; --warn-bg: #faf0db;
+    --crit: #c53030; --crit-bg: #fbe7e7;
+  }
+  :root[data-theme="dark"] {
+    --ground: #11151c; --surface: #1a2029; --surface-2: #222a35;
+    --ink: #e8ecf3; --ink-soft: #a9b2c3; --ink-faint: #717c8f; --line: #2c3542;
+    --accent: #6aa9e0; --accent-soft: #1d3042;
+    --good: #68d391; --good-bg: #16321f; --warn: #e0b45c; --warn-bg: #352b14;
+    --crit: #f08a8a; --crit-bg: #3a1e1e;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 56px 24px 96px;
+  }
+
+  .eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin: 0 0 10px;
+  }
+  h1 {
+    font-size: clamp(28px, 5vw, 38px);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    margin: 0 0 8px;
+    text-wrap: balance;
+  }
+  .sub {
+    color: var(--ink-soft);
+    font-size: 17px;
+    margin: 0 0 32px;
+    max-width: 62ch;
+  }
+  code, .mono { font-family: var(--mono); font-size: 0.9em; }
+  .sub code { background: var(--surface-2); padding: 1px 6px; border-radius: 4px; font-size: 0.85em; }
+
+  h2 {
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    font-weight: 600;
+    margin: 44px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  /* summary cards */
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  @media (max-width: 620px) { .cards { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+  .card .k { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint); margin: 0 0 6px; }
+  .card .v { font-size: 22px; font-weight: 650; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+  .card .v small { font-size: 13px; font-weight: 500; color: var(--ink-soft); }
+
+  .callout {
+    background: var(--warn-bg);
+    border: 1px solid color-mix(in srgb, var(--warn) 40%, transparent);
+    border-left: 4px solid var(--warn);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 20px 0;
+    font-size: 15px;
+  }
+  .callout strong { color: var(--warn); }
+  .callout.good { background: var(--good-bg); border-color: color-mix(in srgb, var(--good) 40%, transparent); border-left-color: var(--good); }
+  .callout.good strong { color: var(--good); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  .scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+  th {
+    text-align: left; font-size: 11px; letter-spacing: 0.07em; text-transform: uppercase;
+    color: var(--ink-faint); font-weight: 600; padding: 12px 16px; border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  td { padding: 13px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  td.mono { font-family: var(--mono); font-size: 13px; color: var(--ink-soft); white-space: nowrap; }
+
+  .pill {
+    display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 0.03em;
+    padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+  }
+  .pill.add { color: var(--good); background: var(--good-bg); }
+  .pill.rm  { color: var(--crit); background: var(--crit-bg); }
+  .pill.chg { color: var(--warn); background: var(--warn-bg); }
+  .pill.infra { color: var(--accent); background: var(--accent-soft); }
+
+  /* risk ledger */
+  .risk { display: flex; flex-direction: column; gap: 10px; }
+  .risk-item {
+    display: grid; grid-template-columns: 80px 1fr; gap: 16px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+    padding: 14px 16px; align-items: start;
+  }
+  @media (max-width: 620px) { .risk-item { grid-template-columns: 1fr; gap: 6px; } }
+  .sev { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding-top: 2px; }
+  .sev.low { color: var(--good); }
+  .sev.med { color: var(--warn); }
+  .risk-item .body { color: var(--ink-soft); font-size: 14.5px; }
+  .risk-item .body b { color: var(--ink); font-weight: 600; }
+
+  /* steps */
+  ol.steps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+  ol.steps li {
+    counter-increment: s; position: relative; padding: 14px 16px 14px 56px;
+    border-bottom: 1px solid var(--line);
+  }
+  ol.steps li:last-child { border-bottom: none; }
+  ol.steps li::before {
+    content: counter(s); position: absolute; left: 16px; top: 13px;
+    width: 26px; height: 26px; border-radius: 7px; background: var(--accent-soft); color: var(--accent);
+    font-size: 13px; font-weight: 700; display: grid; place-items: center; font-variant-numeric: tabular-nums;
+  }
+  ol.steps .what { font-weight: 600; }
+  ol.steps .how { color: var(--ink-soft); font-size: 14px; margin-top: 3px; }
+  ol.steps code { background: var(--surface-2); padding: 2px 6px; border-radius: 4px; }
+
+  .footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--ink-faint); font-size: 13px; }
+
+  a { color: var(--accent); }
+</style>
+
+<div class="wrap">
+  <p class="eyebrow">Release Plan · Pilates Class Planner</p>
+  <h1>Promote <code style="font-size:0.72em">dev</code> → <code style="font-size:0.72em">main</code></h1>
+  <p class="sub">A production release that ships the Dependabot auto-update system and removes the dead <code>requirements-updated.txt</code>. Review before promoting — merging <code>main</code> triggers a Netlify production build <em>and</em> a Render backend redeploy.</p>
+
+  <div class="cards">
+    <div class="card">
+      <p class="k">Scope</p>
+      <p class="v">2 <small>commits</small></p>
+    </div>
+    <div class="card">
+      <p class="k">Files changed</p>
+      <p class="v">8 <small>+170 / −173</small></p>
+    </div>
+    <div class="card">
+      <p class="k">Alerts cleared</p>
+      <p class="v">~156 <small>once on main</small></p>
+    </div>
+  </div>
+
+  <div class="callout good">
+    <strong>Smaller than expected.</strong> Only 2 commits separate the branches — the Watch Points, founder-page, hero-image and admin-pagination work is <em>already on <code>main</code></em>. This release is infrastructure + cleanup, not a feature drop.
+  </div>
+
+  <h2>What ships</h2>
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr><th>Change</th><th>Type</th><th>Detail</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>.github/dependabot.yml</code> + 2 workflows</td>
+          <td><span class="pill infra">infra</span></td>
+          <td>Grouped weekly updates, CI gate, auto-merge of patch/minor. Targets <code>dev</code> — no effect on production app behavior.</td>
+        </tr>
+        <tr>
+          <td><code>backend/requirements-updated.txt</code></td>
+          <td><span class="pill rm">removed</span></td>
+          <td>Unused lockfile (160 lines). Nothing installs it. Clears ~156 duplicate alerts.</td>
+        </tr>
+        <tr>
+          <td><code>backend/tests/test_class_builder.py</code></td>
+          <td><span class="pill add">test</span></td>
+          <td>One pre-existing failing test marked <code>xfail</code>. No runtime code touched.</td>
+        </tr>
+        <tr>
+          <td><code>frontend/package.json</code> + lockfile</td>
+          <td><span class="pill chg">changed</span></td>
+          <td><b>Downgrade:</b> <code>postcss</code>, <code>follow-redirects</code>, <code>nanoid</code> move to <em>lower</em> versions than <code>main</code> currently has. See risk below.</td>
+        </tr>
+        <tr>
+          <td><code>VERSION</code></td>
+          <td><span class="pill chg">bump</span></td>
+          <td>Auto-incremented by local commit hook.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout">
+    <strong>Heads-up on the frontend downgrade.</strong> <code>main</code> currently has <em>newer</em> <code>postcss</code> / <code>follow-redirects</code> / <code>nanoid</code> than <code>dev</code>. Promoting <code>dev</code> would roll those three back. They're build-time tooling (not shipped runtime deps), so impact is low — but it's a regression in version terms and worth a conscious decision, not a surprise.
+  </div>
+
+  <h2>Regression risk</h2>
+  <div class="risk">
+    <div class="risk-item">
+      <div class="sev low">Low</div>
+      <div class="body"><b>Backend behavior.</b> No application code changes. Only a deleted unused file + a test annotation. Render builds from <code>requirements-production.txt</code>, which is untouched.</div>
+    </div>
+    <div class="risk-item">
+      <div class="sev low">Low</div>
+      <div class="body"><b>CI / auto-merge.</b> Already proven green on PRs #88 and #89. Workflows only act on Dependabot PRs into <code>dev</code>; they can't touch production.</div>
+    </div>
+    <div class="risk-item">
+      <div class="sev med">Med</div>
+      <div class="body"><b>Frontend build tooling downgrade.</b> Three dev-dependencies step back a version. Unlikely to affect the built site, but verify the Netlify production build succeeds before trusting it.</div>
+    </div>
+  </div>
+
+  <h2>Promotion procedure</h2>
+  <div class="scroll" style="border-radius:10px;background:var(--surface);">
+    <ol class="steps">
+      <li>
+        <div class="what">Open PR <code>dev</code> → <code>main</code></div>
+        <div class="how">Via PR, not a direct merge — gives a reviewable diff and a clean rollback point.</div>
+      </li>
+      <li>
+        <div class="what">Confirm CI passes on the PR</div>
+        <div class="how">Backend pytest + frontend type-check/build must be green before merge.</div>
+      </li>
+      <li>
+        <div class="what">Squash-merge into <code>main</code></div>
+        <div class="how">Triggers the Netlify <em>production</em> build and Render backend redeploy (<code>render.yaml</code> watches <code>main</code>).</div>
+      </li>
+      <li>
+        <div class="what">Verify production is healthy</div>
+        <div class="how">Check Render <code>/health</code>, load the live site, confirm sign-in works (the cold-start fix is already live).</div>
+      </li>
+      <li>
+        <div class="what">Confirm the alert count drops</div>
+        <div class="how">The Dependabot banner should fall by ~156 once <code>main</code> reflects the removed file.</div>
+      </li>
+    </ol>
+  </div>
+
+  <h2>What this release does <em>not</em> do</h2>
+  <div class="risk">
+    <div class="risk-item">
+      <div class="sev med">Note</div>
+      <div class="body">It clears the <b>duplicate</b> alerts, not the real vulnerabilities. The bulk of the remaining ~300 (<code>aiohttp</code>, <code>litellm</code>, <code>cryptography</code>, <code>axios</code>, <code>vite</code>, <code>starlette</code>) are <b>major version bumps</b> needing manual review — a separate, larger effort.</div>
+    </div>
+  </div>
+
+  <p class="footer">Generated for review · promotion not yet executed · branches as of this session's <code>origin/dev</code> vs <code>origin/main</code>.</p>
+</div>
