@@ -34,18 +34,7 @@ export function Home() {
 
       {/* Main Action Buttons */}
       <div className="space-y-3 mb-5">
-        {/* Primary Button - Renamed */}
-        <Button
-          className="w-full opacity-50 cursor-not-allowed"
-          size="lg"
-          onClick={() => {}}
-          variant="primary"
-          disabled
-        >
-          Create my training plan
-        </Button>
-
-        {/* Existing Pilates Class Button - Same styling as above */}
+        {/* Existing Pilates Class Button */}
         <Button
           className="w-full"
           size="lg"
@@ -72,13 +61,10 @@ export function Home() {
       <div>
         <p className="text-cream/90 text-center leading-relaxed italic text-[12px] tracking-wide">
           <span className="block mb-2 bg-gradient-to-r from-yellow-200 via-cream to-yellow-100 bg-clip-text text-transparent drop-shadow-sm">
-            Bassline helps you progress quickly between instructor-led sessions, accelerating your competence in classical Pilates technique.
+            Bassline Pilates helps you generate varied Pilates class plans, giving you comprehensive coverage across the classical Pilates repertoire, over time.
           </span>
-          {/*<span className="block mb-2 text-cream/80">
-            accelerating your competence in Pilates technique and principles.
-          </span>*/}
           <span className="block bg-gradient-to-r from-yellow-200 via-cream to-yellow-100 bg-clip-text text-transparent drop-shadow-sm">
-            Data from your previous sessions is leveraged to build a varied programme which is tailored for you.
+            Data from your previous sessions is recorded to create a varied programme each time.
           </span>
         </p>
       </div>
