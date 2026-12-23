@@ -1,0 +1,51 @@
+# Dependabot configuration
+# - Groups many small updates into a few PRs (keeps Netlify build minutes under control)
+# - Targets `dev` (not the default branch `main`) so updates stage before production
+# - Auto-merge of patch/minor is handled by .github/workflows/dependabot-auto-merge.yml
+version: 2
+updates:
+  # ---- Python backend ----
+  - package-ecosystem: "pip"
+    directory: "/backend"
+    target-branch: "dev"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 10
+    groups:
+      # One PR for all non-major (patch + minor) backend updates
+      backend-minor-patch:
+        update-types:
+          - "minor"
+          - "patch"
+    labels:
+      - "dependencies"
+      - "backend"
+
+  # ---- Frontend (npm) ----
+  - package-ecosystem: "npm"
+    directory: "/frontend"
+    target-branch: "dev"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 10
+    groups:
+      frontend-minor-patch:
+        update-types:
+          - "minor"
+          - "patch"
+    labels:
+      - "dependencies"
+      - "frontend"
+
+  # ---- GitHub Actions themselves ----
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    target-branch: "dev"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    labels:
+      - "dependencies"
+      - "ci"
