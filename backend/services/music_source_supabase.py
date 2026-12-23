@@ -52,6 +52,9 @@ class SupabaseMusicSource(MusicSource):
         's3.us-east-1.amazonaws.com',  # AWS S3 bucket for self-hosted tracks
         's3.amazonaws.com',  # General AWS S3 domain
         'amazonaws.com',  # AWS domain (covers all regions)
+        'supabase.co',  # Supabase Storage (matches any <project>.supabase.co)
+        'pixabay.com',  # Pixabay CDN (some tracks hosted there)
+        'cdn.pixabay.com',
         # Add more as sources are added
     ]
 
