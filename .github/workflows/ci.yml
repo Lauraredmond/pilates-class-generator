@@ -65,6 +65,7 @@ jobs:
           SUPABASE_URL: "https://example.supabase.co"
           SUPABASE_KEY: "dummy"
           SUPABASE_ANON_KEY: "dummy"
+          SUPABASE_SERVICE_ROLE_KEY: "dummy"
           OPENAI_API_KEY: "dummy"
           REDIS_URL: "redis://localhost:6379"
         run: python -c "import api.main; print('api.main imported OK')"
