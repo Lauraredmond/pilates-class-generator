@@ -2,67 +2,67 @@
 
 # FastAPI and ASGI server
 fastapi==0.168.4  # Upgraded from 0.128.8 to support starlette 1.x (requires py>=3.11)
-uvicorn[standard]==0.39.0  # Security: Latest stable with security fixes
-python-multipart==0.0.31  # Security: CVE-2024-24762, CVE-2024-53981 + latest patches
+uvicorn[standard]==0.58.0  # Security: Latest stable with security fixes
+python-multipart==0.0.37  # Security: CVE-2024-24762, CVE-2024-53981 + latest patches
 
 # Pydantic (data validation)
-pydantic==2.12.5  # Security: Latest patch with validation fixes
-pydantic-settings==2.1.0
-email-validator==2.3.0
+pydantic==2.14.4  # Security: Latest patch with validation fixes
+pydantic-settings==2.16.4
+email-validator==2.4.0
 
 # Database - Supabase client and dependencies
-supabase==2.28.3  # Security: Latest stable with auth/client fixes
-postgrest==2.28.3
-storage3==2.28.3
-realtime==2.28.3
-supabase-auth==2.28.3
-supabase-functions==2.28.3
-httpx==0.28.1
+supabase==2.34.3  # Security: Latest stable with auth/client fixes
+postgrest==2.34.3
+storage3==2.34.3
+realtime==2.34.3
+supabase-auth==2.34.3
+supabase-functions==2.34.3
+httpx==0.29.0
 httpcore==1.0.9
-certifi==2026.10.18
+certifi==2026.11.20
 h2==4.4.1
 hpack==4.2.0
-hyperframe==6.1.0
+hyperframe==6.2.0
 
 # Authentication and security
-passlib==1.7.4
+passlib==1.9.6
 bcrypt==4.1.3
 python-jose==3.5.0  # Security: CVE-2024-33663, CVE-2024-33664 fixed
 cryptography==50.0.0  # Security: CVE-2024-26130, CVE-2023-50782, CVE-2024-0727 + latest patches
-cffi==2.0.0
+cffi==2.1.1
 pycparser==2.23
 
 # Other core dependencies
-python-dotenv==1.2.2
-loguru==0.7.2
-PyYAML==6.0.1
-typing-extensions==4.14.1
-pydantic-core==2.41.5
-annotated-types==0.7.0
+python-dotenv==1.2.4
+loguru==0.8.0
+PyYAML==6.0.5
+typing-extensions==4.16.0
+pydantic-core==2.50.5
+annotated-types==0.8.0
 starlette==1.11.2  # Compatible with fastapi 0.168.4 (requires starlette>=1.6.0). CVE-2024-47874, CVE-2025-54121 fixed
-click==8.1.8
-pyjwt==2.15.0
+click==8.5.1
+pyjwt==2.15.1
 redis==7.0.1  # Security: Latest stable with security improvements
-idna==3.15
+idna==3.22
 h11==0.16.0
 sniffio==1.3.1
-anyio==4.14.2
-exceptiongroup==1.3.1
+anyio==4.16.0
+exceptiongroup==1.3.2
 packaging==25.0
 multidict==6.9.1
-yarl==1.22.0
-propcache==0.4.1
+yarl==1.25.1
+propcache==0.5.4
 async-timeout==5.0.1
 deprecation==2.1.0
-strenum==0.4.15
-typing-inspection==0.4.2
+strenum==0.5.0
+typing-inspection==0.4.5
 dnspython==2.9.2
 
 # Uvicorn standard extras
-watchfiles==1.1.1
+watchfiles==1.3.0
 websockets==15.0.1
-uvloop==0.22.1
-httptools==0.7.1
+uvloop==0.24.0
+httptools==0.9.0
 
 # Jentic AI Agent Framework (installed from GitHub)
 # Must be installed AFTER other dependencies
