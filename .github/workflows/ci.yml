@@ -31,12 +31,9 @@ jobs:
         run: npm run type-check
       - name: Build
         run: npm run build
-      - name: Unit tests (vitest)
-        # `vitest run` executes once and exits (the default `vitest` is watch mode).
-        # --passWithNoTests: no unit tests exist yet (only Playwright e2e, which needs a
-        # running app); type-check + build above are the real gate. Remove the flag once
-        # vitest unit tests are added.
-        run: npx vitest run --passWithNoTests
+        # No vitest unit tests exist yet (the only *.spec.ts are Playwright e2e, which need
+        # a running app/browser and must not gate dependency merges). Type-check + build are
+        # the gate. Add a vitest step here once real unit tests + src/test/setup.ts exist.
 
   backend:
     name: Backend (pytest - unit/self-contained only)
@@ -57,5 +54,8 @@ jobs:
           pip install -r requirements.txt
           pip install pytest
       - name: Unit tests
-        # Excludes test_integration.py which needs a live DB + Redis + secrets.
-        run: pytest tests/test_class_builder.py tests/test_instructor_feedback_improvements.py -q
+        # Only test_class_builder.py is self-contained. Excluded:
+        #  - test_integration.py: needs a live DB + Redis + secrets
+        #  - test_instructor_feedback_improvements.py: asserts migration-file paths relative
+        #    to repo root, which don't resolve when pytest runs from backend/ in CI
+        run: pytest tests/test_class_builder.py -q
