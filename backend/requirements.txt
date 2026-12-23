@@ -43,7 +43,7 @@ xlrd==2.0.1
 
 # HTTP client (updated for jentic compatibility)
 httpx>=0.28
-websockets>=15.0.0
+websockets>=17.4
 email-validator>=2.0.0
 aiohttp==3.14.4  # Security: Latest stable with security patches
 
