@@ -1,0 +1,248 @@
+<title>Bassline Pilates — Cost & Migration Review</title>
+<style>
+  :root {
+    --ground:#f6f7f9; --surface:#fff; --surface-2:#eef1f4; --ink:#1a1f2a;
+    --ink-soft:#4a5565; --ink-faint:#8791a1; --line:#dde2e8;
+    --accent:#0e7c7b; --accent-soft:#dcf0ef;
+    --good:#1f7a4d; --good-bg:#e2f3e9; --warn:#9a6a10; --warn-bg:#faf0d7; --crit:#b4332a; --crit-bg:#fbe6e4;
+    --mono:ui-monospace,"SF Mono","Cascadia Code",Menlo,Consolas,monospace;
+    --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  @media (prefers-color-scheme:dark){:root{
+    --ground:#0f1319; --surface:#181d25; --surface-2:#222933; --ink:#e9edf3; --ink-soft:#aab3c0;
+    --ink-faint:#6f7a89; --line:#2a313b; --accent:#3fb5b2; --accent-soft:#113230;
+    --good:#5fcf93; --good-bg:#13301f; --warn:#e2b45a; --warn-bg:#352a12; --crit:#f0897f; --crit-bg:#3a1c19;
+  }}
+  :root[data-theme="light"]{--ground:#f6f7f9;--surface:#fff;--surface-2:#eef1f4;--ink:#1a1f2a;--ink-soft:#4a5565;--ink-faint:#8791a1;--line:#dde2e8;--accent:#0e7c7b;--accent-soft:#dcf0ef;--good:#1f7a4d;--good-bg:#e2f3e9;--warn:#9a6a10;--warn-bg:#faf0d7;--crit:#b4332a;--crit-bg:#fbe6e4;}
+  :root[data-theme="dark"]{--ground:#0f1319;--surface:#181d25;--surface-2:#222933;--ink:#e9edf3;--ink-soft:#aab3c0;--ink-faint:#6f7a89;--line:#2a313b;--accent:#3fb5b2;--accent-soft:#113230;--good:#5fcf93;--good-bg:#13301f;--warn:#e2b45a;--warn-bg:#352a12;--crit:#f0897f;--crit-bg:#3a1c19;}
+
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:900px;margin:0 auto;padding:56px 24px 110px;}
+  .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 10px;}
+  h1{font-size:clamp(28px,5vw,40px);line-height:1.1;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance;}
+  .lede{color:var(--ink-soft);font-size:18px;margin:0 0 8px;max-width:64ch;}
+  h2{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);font-weight:650;margin:48px 0 16px;padding-bottom:9px;border-bottom:1px solid var(--line);}
+  h3{font-size:19px;letter-spacing:-.01em;margin:26px 0 8px;}
+  p{margin:0 0 12px;} a{color:var(--accent);}
+  code,.mono{font-family:var(--mono);font-size:.88em;}
+  .mono-i{background:var(--surface-2);padding:1px 6px;border-radius:4px;font-family:var(--mono);font-size:.84em;}
+
+  .tldr{background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);border-radius:12px;padding:20px 22px;margin:8px 0 8px;}
+  .tldr h3{margin:0 0 8px;color:var(--accent);font-size:15px;letter-spacing:.04em;text-transform:uppercase;}
+  .tldr p{margin:0 0 8px;} .tldr p:last-child{margin:0;}
+
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+  @media(max-width:700px){.cards{grid-template-columns:repeat(2,1fr);}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:15px 16px;}
+  .card .k{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-faint);margin:0 0 5px;}
+  .card .v{font-size:20px;font-weight:650;letter-spacing:-.01em;font-variant-numeric:tabular-nums;}
+  .card .v small{font-size:12px;font-weight:500;color:var(--ink-soft);display:block;margin-top:2px;}
+
+  .scroll{overflow-x:auto;border:1px solid var(--line);border-radius:11px;background:var(--surface);margin:4px 0;}
+  table{width:100%;border-collapse:collapse;font-size:14px;}
+  th{text-align:left;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint);font-weight:650;padding:12px 15px;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:bottom;}
+  td{padding:12px 15px;border-bottom:1px solid var(--line);vertical-align:top;}
+  tr:last-child td{border-bottom:none;}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
+  tbody tr.rec{background:var(--good-bg);}
+
+  .chip{display:inline-block;font-size:11px;font-weight:650;letter-spacing:.02em;padding:2px 9px;border-radius:999px;white-space:nowrap;}
+  .chip.ok{color:var(--good);background:var(--good-bg);}
+  .chip.warn{color:var(--warn);background:var(--warn-bg);}
+  .chip.bad{color:var(--crit);background:var(--crit-bg);}
+  .chip.neu{color:var(--accent);background:var(--accent-soft);}
+
+  .finding{display:grid;grid-template-columns:140px 1fr;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px;}
+  @media(max-width:640px){.finding{grid-template-columns:1fr;gap:6px;}}
+  .finding .lbl{font-weight:600;font-size:14px;}
+  .finding .body{color:var(--ink-soft);font-size:14px;}
+  .finding .body b{color:var(--ink);font-weight:600;}
+
+  .callout{border-radius:10px;padding:14px 18px;margin:16px 0;font-size:14.5px;border:1px solid;}
+  .callout.warn{background:var(--warn-bg);border-color:color-mix(in srgb,var(--warn) 40%,transparent);border-left:4px solid var(--warn);}
+  .callout.crit{background:var(--crit-bg);border-color:color-mix(in srgb,var(--crit) 40%,transparent);border-left:4px solid var(--crit);}
+  .callout.good{background:var(--good-bg);border-color:color-mix(in srgb,var(--good) 40%,transparent);border-left:4px solid var(--good);}
+  .callout b{color:var(--ink);}
+  .callout.warn b{color:var(--warn);} .callout.crit b{color:var(--crit);} .callout.good b{color:var(--good);}
+
+  ol.steps{list-style:none;counter-reset:s;margin:0;padding:0;}
+  ol.steps li{counter-increment:s;position:relative;padding:14px 16px 14px 58px;border-bottom:1px solid var(--line);background:var(--surface);}
+  ol.steps li:first-child{border-radius:11px 11px 0 0;} ol.steps li:last-child{border-bottom:none;border-radius:0 0 11px 11px;}
+  ol.steps li::before{content:counter(s);position:absolute;left:16px;top:13px;width:28px;height:28px;border-radius:8px;background:var(--accent-soft);color:var(--accent);font-size:14px;font-weight:700;display:grid;place-items:center;font-variant-numeric:tabular-nums;}
+  ol.steps .what{font-weight:600;} ol.steps .how{color:var(--ink-soft);font-size:13.5px;margin-top:3px;}
+  ol.steps code{background:var(--surface-2);padding:1px 5px;border-radius:4px;}
+
+  ul.tick{list-style:none;padding:0;margin:8px 0;} ul.tick li{padding:5px 0 5px 26px;position:relative;color:var(--ink-soft);font-size:14.5px;}
+  ul.tick li::before{content:"→";position:absolute;left:4px;color:var(--accent);font-weight:700;}
+  .footer{margin-top:52px;padding-top:18px;border-top:1px solid var(--line);color:var(--ink-faint);font-size:13px;}
+  .q{color:var(--ink-faint);font-size:13px;margin-top:4px;}
+</style>
+
+<div class="wrap">
+  <p class="eyebrow">Infrastructure Review · December 2026</p>
+  <h1>Bassline Pilates: cutting cost to near-zero</h1>
+  <p class="lede">An audit of the current setup, what's making it slow, the domain situation, and three migration options — costed, with the AWS question answered plainly.</p>
+
+  <div class="tldr">
+    <h3>The short version <span style="font-weight:500;text-transform:none;letter-spacing:0;font-size:12px;">· updated with real media inventory</span></h3>
+    <p><b>Media footprint ≈ 890&nbsp;MB</b> (566&nbsp;MB music + 324&nbsp;MB video — 71 MP3s, 38 MP4s). Correction to an earlier estimate: it is <em>not</em> tiny, and it sits close to Supabase's 1&nbsp;GB free cap.</p>
+    <p><b>Recommendation: consolidate onto Supabase + Netlify, drop Render and S3.</b> Target <b>€0/month</b> + a small annual domain fee (~€10–15 for <span class="mono-i">trybassline.ie</span>, needed for registration email). AWS-for-everything is <b>not</b> recommended — more expensive, more complex, uncapped charges.</p>
+    <p><b>The slowness is Render's free tier cold-starting</b> — not your code. <b>Registration is currently broken</b> (confirmation email fails) because the lapsed domain broke Resend email sending — see §3.</p>
+  </div>
+
+  <div class="callout crit">
+    <b>Live issue: new-account registration is failing.</b> The signup call returns <span class="mono-i">"Error sending confirmation email"</span> — reproduced on production. Root cause: Resend can't send because its sending domain <span class="mono-i">trybassline.ie</span> lapsed (Resend dashboard shows DKIM/SPF <b>Failed</b>). Fix path in §3.
+  </div>
+
+  <h2>1 · Current architecture (confirmed)</h2>
+  <div class="cards">
+    <div class="card"><p class="k">Frontend</p><p class="v">Netlify<small>free · fine</small></p></div>
+    <div class="card"><p class="k">Backend</p><p class="v">Render<small>free · slow</small></p></div>
+    <div class="card"><p class="k">Database</p><p class="v">Supabase<small>free · fine</small></p></div>
+    <div class="card"><p class="k">Video</p><p class="v">S3 + CloudFront<small>soon paid</small></p></div>
+  </div>
+
+  <h3>What the audit actually found</h3>
+
+  <div class="finding">
+    <div class="lbl">Media ≈ 890 MB <span class="chip warn">near free cap</span></div>
+    <div class="body">Downloaded S3 contents: <b>music 566&nbsp;MB</b> (71 MP3s), <b>movement video 270&nbsp;MB</b> (36 MP4s), <b>marketing video 53&nbsp;MB</b> (2 MP4s). The dev DB points <b>33 movement videos + 57 music tracks at raw S3</b> (1 track on Pixabay). Moving everything to Supabase (your choice) leaves <b>~134&nbsp;MB headroom</b> under the 1&nbsp;GB free cap — works, but watch growth: exceeding 1&nbsp;GB forces the ~€23/mo paid plan.</div>
+  </div>
+
+  <div class="finding">
+    <div class="lbl">Videos: two layers</div>
+    <div class="body">In-class videos are referenced as <b>CloudFront</b> URLs in <b>6 database columns</b> (<span class="mono-i">video_url</span> on movements, preparation_scripts, warmup_routines, cooldown_sequences, closing_meditation_scripts, closing_homecare_advice). Only the Founder &amp; Marketing videos are hardcoded as <b>raw S3</b> URLs in the frontend (<span class="mono-i">FounderStory.tsx</span>). CloudFront distribution <span class="mono-i">d1chkg8zq1g5j8.cloudfront.net</span> is live.</div>
+  </div>
+
+  <div class="finding">
+    <div class="lbl">Dead Supabase projects <span class="chip warn">cleanup</span></div>
+    <div class="body">Of three Supabase projects referenced, <b>only production is alive</b> (<span class="mono-i">lixvcebtwusmaipodcpc</span>). The dev project (<span class="mono-i">gntqrebxmpdjyuxztwww</span>) and a second (<span class="mono-i">hmtvlujowgcbxzmyqwnt</span>) are <b>paused/deleted</b>. The read-only DB tool points at the dead dev one — worth fixing.</div>
+  </div>
+
+  <div class="finding">
+    <div class="lbl">No domain in code <span class="chip ok">good news</span></div>
+    <div class="body"><b>Nothing in the codebase references <span class="mono-i">trybassline.ie</span></b> — the app runs entirely on <span class="mono-i">basslinemvp.netlify.app</span> + <span class="mono-i">…onrender.com</span>. A lapsed domain cannot break the app. (More in §3.)</div>
+  </div>
+
+  <h2>2 · Why it's slow</h2>
+  <div class="callout warn">
+    <b>Render free-tier cold starts.</b> On the free plan, Render <b>spins your backend down after ~15 minutes of inactivity</b>. The next request has to boot the whole Python/FastAPI app before responding — that's the multi-second "hang" on sign-in and home-screen. It is not a code bug. Any option that removes Render (or keeps the backend warm) fixes this.
+  </div>
+  <p>Supabase free tier can also pause after ~7 days of inactivity, adding a one-off wake delay — minor next to Render. Netlify (static frontend) is fast and not the problem.</p>
+
+  <h2>3 · Domain &amp; registration</h2>
+  <div class="callout crit">
+    <b><span class="mono-i">trybassline.ie</span> has lapsed.</b> The <code>.ie</code> registry returns "Not found", DNS does not resolve, nothing is served. It is currently <b>free to re-register</b>. Do not confuse it with <span class="mono-i">bassline.ie</span> / <span class="mono-i">baseline.ie</span> — those are <b>other people's live sites</b>, not yours.
+  </div>
+  <p><b>The lapsed domain IS what broke registration</b> — via email. Chain: Resend sends confirmation emails from <span class="mono-i">@trybassline.ie</span>; the domain lapsed; Resend can no longer verify it (dashboard shows DKIM/SPF <b>Failed</b>); every signup throws <span class="mono-i">"Error sending confirmation email"</span>. Decision taken: <b>re-register the domain and use it for email</b> (Resend's free shared domain <span class="mono-i">resend.dev</span> can only email yourself — useless for real users; that's why it didn't work a year ago).</p>
+  <ul class="tick">
+    <li><b>You keep the SAME Resend DNS records</b> — they come from Resend, not the registrar. The registrar is just where you paste them. When you re-add the domain in Resend, let it show the records <b>fresh</b> (your old ones route via <span class="mono-i">amazonses.com</span>; Resend may have updated them) and enter those.</li>
+    <li>Records to add: TXT <span class="mono-i">resend._domainkey</span> (DKIM), MX + TXT on <span class="mono-i">send</span> (SPF), TXT <span class="mono-i">_dmarc</span> (DMARC).</li>
+    <li><b>Likely original failure:</b> registrars auto-appending the domain to the Name field (<span class="mono-i">send</span> vs <span class="mono-i">send.trybassline.ie</span>). Get the exact records checked before clicking Verify.</li>
+    <li>Pick a registrar with a <b>free DNS zone editor</b> (Blacknight / Register365 / Maxer promo <span class="mono-i">50PQ42026</span> — all fine). <code>.ie</code> may need an identity/eligibility check — allow time.</li>
+    <li>Redirect URLs (<span class="mono-i">/auth/confirm</span>, <span class="mono-i">/reset-password-confirm</span>) are built from <span class="mono-i">FRONTEND_URL</span> on Render — not the domain. After the domain is live, also set Supabase <b>Site URL</b> + Render <span class="mono-i">FRONTEND_URL</span>.</li>
+  </ul>
+
+  <h2>4 · Options compared</h2>
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr><th>Option</th><th class="num">€/mo</th><th>Migration effort</th><th>Speed</th><th>Videos</th><th>Security trade-off</th></tr>
+      </thead>
+      <tbody>
+        <tr class="rec">
+          <td><b>A. Supabase + Netlify</b><br><span class="chip ok">recommended</span></td>
+          <td class="num">~€0</td>
+          <td><b>Lowest.</b> Move backend logic to Supabase Edge Functions <em>or</em> keep FastAPI on a warm free host; move 2 videos to Supabase Storage; update 6 DB URLs + 2 frontend URLs.</td>
+          <td>Big win — no cold starts</td>
+          <td>Supabase Storage (public bucket)</td>
+          <td>Good. DB + storage + auth under one vendor; keep service-role key server-side only.</td>
+        </tr>
+        <tr>
+          <td><b>B. Keep stack, fix speed</b><br><span class="chip neu">easiest</span></td>
+          <td class="num">~€0–7</td>
+          <td><b>Minimal.</b> Keep Render+Supabase+Netlify. Add a free cron pinger to keep Render warm; move 2 videos to Supabase Storage; retire S3.</td>
+          <td>Good — pinger hides cold starts</td>
+          <td>Supabase Storage</td>
+          <td>Unchanged (already segregated).</td>
+        </tr>
+        <tr>
+          <td><b>C. All-in on AWS</b><br><span class="chip bad">not advised</span></td>
+          <td class="num">~€5–20+</td>
+          <td><b>Highest.</b> Re-platform frontend (S3+CloudFront), backend (Lambda/App Runner), DB (RDS/Aurora), auth (Cognito or self-host). Major rework.</td>
+          <td>Good if configured well</td>
+          <td>S3 + CloudFront (already there)</td>
+          <td>Most control, most to misconfigure; <b>uncapped bills</b> (see §5).</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout good">
+    <b>Cheapest and easiest nearly coincide.</b> <b>Option A</b> is cheapest and gives the best speed; <b>Option B</b> is marginally easier (less backend change) but keeps Render around. If you want the least risk <em>today</em>, do <b>B first</b> (move videos, add a keep-warm pinger) — then evolve toward A. Both land at ~€0.
+  </div>
+
+  <h2>5 · The AWS-everything question, answered carefully</h2>
+  <p>You asked specifically about moving everything to AWS since the videos are already on S3. <b>Plainly: it is neither cheaper nor easier, and it carries uncapped-bill risk. I recommend against it.</b> Here is the full accounting so the decision is informed, not fearful.</p>
+
+  <h3>Every AWS service it would use, and cost after free allowances end</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Service</th><th>Role</th><th class="num">After free tier</th></tr></thead>
+      <tbody>
+        <tr><td>S3</td><td>Video + static storage</td><td class="num">~€0 at 50&nbsp;MB<br>(€0.023/GB·mo)</td></tr>
+        <tr><td>CloudFront</td><td>Video/CDN delivery</td><td class="num">data-transfer based ↓</td></tr>
+        <tr><td>Lambda <em>or</em> App Runner</td><td>Backend API</td><td class="num">Lambda ~€0 low-traffic;<br>App Runner ~€5–10 (always-on)</td></tr>
+        <tr><td>RDS / Aurora</td><td>Postgres database</td><td class="num">~€12–15+<br>(no permanent free tier)</td></tr>
+        <tr><td>Cognito</td><td>Auth (replaces Supabase)</td><td class="num">~€0 under 50k users</td></tr>
+        <tr><td>Route&nbsp;53</td><td>DNS (if used)</td><td class="num">~€0.45/zone·mo</td></tr>
+        <tr><td>Data transfer out</td><td>Everything leaving AWS</td><td class="num">€0.09/GB <span class="chip bad">uncapped</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="q">The killer is <b>RDS/Aurora</b>: unlike Supabase, AWS has <b>no permanent free database tier</b> (only a 12-month trial). That alone pushes AWS-everything to ~€12–15/mo minimum — versus €0 on Supabase.</p>
+
+  <h3>Video streaming data-transfer estimate</h3>
+  <p>CloudFront/S3 charge for data leaving AWS at roughly <b>€0.085/GB</b>. At your real size, streaming the Founder (8&nbsp;MB) + Marketing (42&nbsp;MB) videos:</p>
+  <ul class="tick">
+    <li><b>1,000 full views/month</b> ≈ 50&nbsp;GB ≈ <b>~€4/mo</b></li>
+    <li><b>10,000 views/month</b> ≈ 500&nbsp;GB ≈ <b>~€42/mo</b></li>
+    <li>CloudFront free tier covers the first <b>1&nbsp;TB/mo for 12 months</b>, then it's pay-per-GB forever.</li>
+  </ul>
+
+  <div class="callout crit">
+    <b>Charges that grow with usage and have NO upper limit:</b> data transfer out (CloudFront &amp; S3), S3 GET/request counts, Lambda invocations, RDS storage/IO. AWS has <b>no global "stop at €X" switch</b> — budgets only <em>alert</em>, they don't cap. This is the core reason to avoid AWS-everything for a zero-revenue app.
+  </div>
+
+  <h3>Safeguards to set BEFORE any AWS deploy</h3>
+  <ul class="tick">
+    <li><b>AWS Budgets</b> with email alerts at <b>€1, €5, €10</b> (actual <em>and</em> forecasted).</li>
+    <li><b>CloudWatch billing alarm</b> at a low threshold as a second trip-wire.</li>
+    <li><b>S3 Block Public Access</b> except the one video bucket; serve video only via CloudFront with an Origin Access Control.</li>
+    <li>Note the honest limitation: <b>none of these hard-stop spending</b> — they warn. The only true cap is not using uncapped services.</li>
+  </ul>
+
+  <h3>What you're paying AWS for today — and what to switch off</h3>
+  <ul class="tick">
+    <li>Today it's just <b>S3 storage</b> (tiny, ~€0 at 50&nbsp;MB) + <b>CloudFront</b> transfer (small) — the "from end of year" charge you mentioned is the free-trial expiry, not a new big bill.</li>
+    <li><b>After migrating videos off:</b> delete the S3 buckets (<span class="mono-i">pilates-movement-videos</span>, <span class="mono-i">informational-videos-basslinepilates</span>, and the never-used <span class="mono-i">bassline-videos</span>), disable the CloudFront distribution, and remove any unused IAM keys. That takes AWS to <b>€0</b>.</li>
+  </ul>
+
+  <h2>6 · Recommended migration plan (Option A/B)</h2>
+  <p>Lowest-risk ordering. Each step is independently reversible; the app stays up throughout.</p>
+  <div class="scroll" style="border:none;background:transparent;">
+  <ol class="steps">
+    <li><div class="what">Re-register <code>trybassline.ie</code> + fix email FIRST</div><div class="how">This unblocks live registration. Register (free DNS editor) → add domain in Resend → enter the DKIM/SPF/DMARC records Resend shows → Verify → set Supabase SMTP sender to <span class="mono-i">noreply@trybassline.ie</span>. Paste the records for a check before verifying.</div></li>
+    <li><div class="what">Create public <code>media</code> buckets in Supabase Storage</div><div class="how">e.g. <span class="mono-i">videos</span> + <span class="mono-i">music</span>. All ~890&nbsp;MB fits under the 1&nbsp;GB free cap (~134&nbsp;MB headroom — monitor it).</div></li>
+    <li><div class="what">Upload from <code>AWS-S3-Contents/</code></div><div class="how">38 videos + 71 music MP3s (already downloaded locally). Keep the same filenames so URL rewriting is a clean host swap.</div></li>
+    <li><div class="what">Update DB URLs (raw S3 → Supabase)</div><div class="how">Dev DB holds <b>raw S3</b> URLs: <b>33</b> <span class="mono-i">video_url</span> across 6 tables + <b>57</b> <span class="mono-i">audio_url</span> in <span class="mono-i">music_tracks</span>. I'll generate per-table <code>UPDATE</code> statements (host swap, filenames unchanged) and show each before running against prod.</div></li>
+    <li><div class="what">Update hardcoded frontend URLs + CSP</div><div class="how"><span class="mono-i">FounderStory.tsx</span> (2 S3 URLs), CSP <span class="mono-i">_headers</span>, service-worker <span class="mono-i">sw.js</span> allowlist, e2e assertion → Supabase host.</div></li>
+    <li><div class="what">Fix the slowness</div><div class="how">Add a free scheduled pinger (cron-job.org / GitHub Action) hitting <code>/health</code> every ~10&nbsp;min to keep Render warm. Later: consider a warm free backend host.</div></li>
+    <li><div class="what">Verify, then delete AWS</div><div class="how">Confirm every video + track plays from Supabase. Then delete the 3 S3 buckets + CloudFront distribution + unused IAM keys → AWS bill to €0.</div></li>
+    <li><div class="what">Housekeeping</div><div class="how">Point the read-only DB script at the live production project; remove references to dead Supabase projects.</div></li>
+  </ol>
+  </div>
+
+  <p class="footer">Prepared for review — nothing has been changed. Awaiting your approval before any migration step. Figures are estimates in EUR; AWS prices vary by region (eu-west-1 assumed).</p>
+</div>

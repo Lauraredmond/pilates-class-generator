@@ -111,3 +111,6 @@ analytics/muscle_overlap_report_*.md
 
 # Local media downloaded from S3 for migration — never commit (large, not source)
 AWS-S3-Contents/
+
+# Local media URL migration backups (revert source, not for repo)
+prod_media_url_backup_*.json
