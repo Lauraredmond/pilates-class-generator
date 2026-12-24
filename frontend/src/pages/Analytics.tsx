@@ -469,6 +469,16 @@ export function Analytics() {
         labels: { color: '#f5f1e8' },
       },
     },
+    scales: {
+      ...lineChartOptions.scales,
+      y: {
+        ...lineChartOptions.scales.y,
+        // Keep the axis non-degenerate when every value is 0, so a user with no
+        // practice still sees a visible flat line along the x-axis (it's data too)
+        // rather than a collapsed axis that looks like "nothing loaded".
+        suggestedMax: 1,
+      },
+    },
   };
 
   const difficultyProgressionChartData = difficultyProgression
