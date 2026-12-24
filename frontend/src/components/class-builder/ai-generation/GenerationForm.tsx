@@ -277,7 +277,6 @@ export function GenerationForm({
           className="w-full flex items-center justify-center gap-3"
           isLoading={isLoading}
         >
-          <span className="flex items-center justify-center w-6 h-6 rounded-full bg-cream text-burgundy text-sm font-bold">1</span>
           <span>Generate Class Plan</span>
         </Button>
       </div>
