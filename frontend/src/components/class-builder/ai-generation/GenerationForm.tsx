@@ -23,8 +23,6 @@ export interface GenerationFormData {
 interface GenerationFormProps {
   onSubmit: (data: GenerationFormData) => void;
   isLoading?: boolean;
-  onPlayClass?: () => void;
-  hasGeneratedClass?: boolean;
   defaultDifficulty?: 'Beginner' | 'Intermediate' | 'Advanced' | 'Mixed';
   defaultDuration?: number;
   defaultMovementMusic?: string;
@@ -72,8 +70,6 @@ const COOLDOWN_MUSIC_STYLES = ALL_MUSIC_STYLES;
 export function GenerationForm({
   onSubmit,
   isLoading = false,
-  onPlayClass,
-  hasGeneratedClass = false,
   defaultDifficulty = 'Intermediate',
   defaultDuration = 60,
   defaultMovementMusic = 'CLASSICAL',
@@ -284,43 +280,6 @@ export function GenerationForm({
           <span className="flex items-center justify-center w-6 h-6 rounded-full bg-cream text-burgundy text-sm font-bold">1</span>
           <span>Generate Class Plan</span>
         </Button>
-      </div>
-
-      {/* Start Class Section */}
-      <div className="border-t border-cream/20 pt-6">
-        <div className="bg-burgundy-dark border border-cream/30 rounded-lg p-6 text-center">
-          <div className="flex items-center justify-center gap-2 mb-2">
-            <span className={`flex items-center justify-center w-5 h-5 rounded-full text-xs font-bold ${
-              hasGeneratedClass
-                ? 'bg-cream text-burgundy'
-                : 'bg-cream/20 text-cream/40'
-            }`}>2</span>
-            <h3 className="text-sm font-semibold text-cream">Start Class</h3>
-          </div>
-          <p className="text-xs text-cream/60 mb-4">
-            Begin your timed, narrated class with music
-          </p>
-          <button
-            type="button"
-            onClick={onPlayClass}
-            disabled={!hasGeneratedClass}
-            className={`px-6 py-3 rounded-lg flex items-center justify-center gap-2 mx-auto transition-smooth ${
-              hasGeneratedClass
-                ? 'bg-cream text-burgundy hover:bg-cream/90'
-                : 'bg-burgundy border border-cream/40 text-cream/40 cursor-not-allowed'
-            }`}
-          >
-            <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M8 5v14l11-7z" />
-            </svg>
-            <span>Play Class</span>
-          </button>
-          {!hasGeneratedClass && (
-            <p className="text-xs text-cream/40 mt-2">
-              Generate a class first
-            </p>
-          )}
-        </div>
       </div>
     </form>
   );

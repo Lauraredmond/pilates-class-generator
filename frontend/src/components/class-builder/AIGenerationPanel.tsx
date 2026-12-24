@@ -440,11 +440,6 @@ export function AIGenerationPanel() {
     setShowResultsModal(false);
   };
 
-  const handlePlayClass = () => {
-    if (!results) return;
-    setIsPlayingClass(true);
-  };
-
   const handleExitPlayback = () => {
     setIsPlayingClass(false);
     setShowSessionCompleteModal(true);
@@ -644,8 +639,6 @@ export function AIGenerationPanel() {
             <GenerationForm
               onSubmit={handleGenerateCompleteClass}
               isLoading={isGenerating || preferencesLoading}
-              onPlayClass={handlePlayClass}
-              hasGeneratedClass={results !== null}
               defaultDifficulty={getDefaultDifficulty()}
               defaultDuration={userPreferences?.default_class_duration || 60}
               defaultMovementMusic={userPreferences?.music_preferences?.default_movement_style || 'CLASSICAL'}
