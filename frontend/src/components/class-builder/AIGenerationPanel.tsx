@@ -423,7 +423,10 @@ export function AIGenerationPanel() {
       // Show success message with updated class count
       const message = saveResponse.data.message || 'Class added successfully!';
       showToast(message, 'success');
-      setShowResultsModal(false); // Close the modal but keep results for Play Class button
+      // Close the results modal and go straight into playback (single "Play Class" action).
+      // `results` is kept so the separate "Play Class" button in the form still works later.
+      setShowResultsModal(false);
+      setIsPlayingClass(true);
     } catch (error: any) {
       logger.error('Failed to save class:', error);
       const errorMessage =
