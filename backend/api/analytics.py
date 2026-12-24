@@ -73,6 +73,12 @@ class PracticeFrequencyData(BaseModel):
     """Practice frequency chart data"""
     period_labels: List[str] = Field(..., description="Period Labels")
     class_counts: List[int] = Field(..., description="Class Counts")
+    prior_year_class_counts: Optional[List[int]] = Field(
+        default=None,
+        description="Class counts for the same months in the prior calendar year (YoY comparison; only populated when compare_yoy=true and period=month)"
+    )
+    current_year_label: Optional[str] = Field(default=None, description="Label for the current-year series in YoY mode (e.g. '2026')")
+    prior_year_label: Optional[str] = Field(default=None, description="Label for the prior-year series in YoY mode (e.g. '2025')")
 
 
 class DifficultyProgressionData(BaseModel):
@@ -683,14 +689,72 @@ async def get_muscle_group_history(
         raise HTTPException(status_code=500, detail=ErrorMessages.DATABASE_ERROR)
 
 
+def _get_practice_frequency_yoy(user_uuid) -> PracticeFrequencyData:
+    """
+    Build year-over-year monthly practice frequency.
+
+    x-axis is calendar months Jan-Dec. One series is the current calendar year,
+    the other is the prior calendar year, so each month lines up (Jan over Jan).
+    The current-year series only counts up to the current month (later months
+    stay 0); the prior-year series covers all 12 months.
+    """
+    today = date.today()
+    current_year = today.year
+    prior_year = current_year - 1
+
+    labels = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+              "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+    current_counts = [0] * 12
+    prior_counts = [0] * 12
+
+    # Query both calendar years in one go: Jan 1 (prior year) .. today.
+    earliest = date(prior_year, 1, 1)
+    classes_response = supabase.table('class_history') \
+        .select('taught_date') \
+        .eq('user_id', user_uuid) \
+        .gte('taught_date', earliest.isoformat()) \
+        .lte('taught_date', today.isoformat()) \
+        .execute()
+
+    for class_item in (classes_response.data or []):
+        taught_date_str = class_item.get('taught_date')
+        if not taught_date_str:
+            continue
+        try:
+            class_date = datetime.fromisoformat(taught_date_str).date()
+        except (ValueError, TypeError):
+            logger.warning(f"Invalid taught_date in practice_frequency YoY: {taught_date_str}")
+            continue
+
+        month_idx = class_date.month - 1  # 0-based Jan..Dec
+        if class_date.year == current_year:
+            current_counts[month_idx] += 1
+        elif class_date.year == prior_year:
+            prior_counts[month_idx] += 1
+
+    return PracticeFrequencyData(
+        period_labels=labels,
+        class_counts=current_counts,
+        prior_year_class_counts=prior_counts,
+        current_year_label=str(current_year),
+        prior_year_label=str(prior_year),
+    )
+
+
 @router.get("/practice-frequency/{user_id}", response_model=PracticeFrequencyData)
 async def get_practice_frequency(
     user_id: str = Path(..., description="Unique identifier (UUID) for the user"),
-    period: TimePeriod = Query(default=TimePeriod.WEEK)
+    period: TimePeriod = Query(default=TimePeriod.WEEK),
+    compare_yoy: bool = Query(default=False, description="Year-over-year comparison. Only applies when period=month; overlays the prior calendar year aligned by calendar month (Jan-Dec).")
 ):
     """Get practice frequency data for line chart"""
     try:
         user_uuid = _convert_to_uuid(user_id)
+
+        # Year-over-year comparison (By Month only): return the current calendar
+        # year's monthly counts plus the prior calendar year's, aligned Jan-Dec.
+        if compare_yoy and period == TimePeriod.MONTH:
+            return _get_practice_frequency_yoy(user_uuid)
 
         # Get date ranges and labels
         date_ranges, period_labels = _get_date_ranges(period)

@@ -51,6 +51,7 @@ interface TimeSeriesData {
 export function Analytics() {
   const { user } = useAuth();
   const [timePeriod, setTimePeriod] = useState<TimePeriod>('week');
+  const [compareYoY, setCompareYoY] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -104,7 +105,7 @@ export function Analytics() {
         analyticsApi.getSummary(user.id, timePeriod),
         analyticsApi.getMovementHistory(user.id, timePeriod),
         analyticsApi.getMuscleGroupHistory(user.id, timePeriod),
-        analyticsApi.getPracticeFrequency(user.id, timePeriod),
+        analyticsApi.getPracticeFrequency(user.id, timePeriod, compareYoY && timePeriod === 'month'),
         analyticsApi.getDifficultyProgression(user.id, timePeriod),
         analyticsApi.getMuscleDistribution(user.id, 'total'), // Always show total for doughnut
         analyticsApi.getMovementFamilyDistribution(user.id, 'total'), // SESSION: Movement Families
@@ -145,7 +146,14 @@ export function Analytics() {
 
   useEffect(() => {
     fetchAnalytics();
-  }, [user, timePeriod]);
+  }, [user, timePeriod, compareYoY]);
+
+  // YoY comparison only applies to the "By Month" view; turn it off when leaving.
+  useEffect(() => {
+    if (timePeriod !== 'month' && compareYoY) {
+      setCompareYoY(false);
+    }
+  }, [timePeriod, compareYoY]);
 
   // Auto-refresh when user navigates back to this page
   useEffect(() => {
@@ -428,15 +436,40 @@ export function Analytics() {
         labels: practiceFrequency.period_labels,
         datasets: [
           {
-            label: 'Classes',
+            label: practiceFrequency.current_year_label || 'Classes',
             data: practiceFrequency.class_counts,
             borderColor: '#8b2635',
             backgroundColor: 'rgba(139, 38, 53, 0.5)',
             tension: 0.4,
           },
+          // YoY comparison: prior-year line (dashed terracotta), only when provided
+          ...(practiceFrequency.prior_year_class_counts
+            ? [
+                {
+                  label: practiceFrequency.prior_year_label || 'Prior Year',
+                  data: practiceFrequency.prior_year_class_counts,
+                  borderColor: '#cd8b76',
+                  backgroundColor: 'rgba(205, 139, 118, 0.3)',
+                  borderDash: [5, 5],
+                  tension: 0.4,
+                },
+              ]
+            : []),
         ],
       }
     : null;
+
+  // Show the legend only when there are 2+ series (i.e. YoY comparison is on).
+  const practiceFrequencyChartOptions = {
+    ...lineChartOptions,
+    plugins: {
+      ...lineChartOptions.plugins,
+      legend: {
+        display: Boolean(practiceFrequency?.prior_year_class_counts),
+        labels: { color: '#f5f1e8' },
+      },
+    },
+  };
 
   const difficultyProgressionChartData = difficultyProgression
     ? {
@@ -703,12 +736,30 @@ export function Analytics() {
         {/* Practice Frequency Chart */}
         <Card>
           <CardHeader>
-            <CardTitle>Practise Frequency</CardTitle>
+            <div className="flex items-center justify-between gap-3">
+              <CardTitle>Practise Frequency</CardTitle>
+              {/* YoY comparison toggle — only meaningful in the By Month view */}
+              {timePeriod === 'month' && (
+                <button
+                  type="button"
+                  onClick={() => setCompareYoY((v) => !v)}
+                  aria-pressed={compareYoY}
+                  className={`px-3 py-1.5 rounded-md text-sm font-medium border transition-colors ${
+                    compareYoY
+                      ? 'bg-burgundy text-cream border-cream/30'
+                      : 'text-cream/60 border-cream/30 hover:text-cream'
+                  }`}
+                  title="Overlay the same months from the previous year"
+                >
+                  YoY comparison
+                </button>
+              )}
+            </div>
           </CardHeader>
           <CardBody className="p-6">
             <div className="h-64">
               {practiceFrequencyChartData ? (
-                <Line data={practiceFrequencyChartData} options={lineChartOptions} />
+                <Line data={practiceFrequencyChartData} options={practiceFrequencyChartOptions} />
               ) : (
                 <div className="flex items-center justify-center h-full text-cream/60">
                   No data available

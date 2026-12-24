@@ -104,8 +104,10 @@ export const analyticsApi = {
     api.get(`/api/analytics/movement-history/${userId}`, { params: { period } }),
   getMuscleGroupHistory: (userId: string, period?: string) =>
     api.get(`/api/analytics/muscle-group-history/${userId}`, { params: { period } }),
-  getPracticeFrequency: (userId: string, period?: string) =>
-    api.get(`/api/analytics/practice-frequency/${userId}`, { params: { period } }),
+  getPracticeFrequency: (userId: string, period?: string, compareYoy?: boolean) =>
+    api.get(`/api/analytics/practice-frequency/${userId}`, {
+      params: { period, ...(compareYoy ? { compare_yoy: true } : {}) },
+    }),
   getDifficultyProgression: (userId: string, period?: string) =>
     api.get(`/api/analytics/difficulty-progression/${userId}`, { params: { period } }),
   getMuscleDistribution: (userId: string, period?: string) =>
