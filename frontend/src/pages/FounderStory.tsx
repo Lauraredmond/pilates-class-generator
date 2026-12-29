@@ -24,11 +24,11 @@ export function FounderStory() {
             className="w-full rounded-lg shadow-2xl border border-cream/20"
             controls
             preload="auto"
-            poster="https://gntqrebxmpdjyuxztwww.supabase.co/storage/v1/object/public/videos/MarketingVideo3_poster.jpg"
+            poster="https://lixvcebtwusmaipodcpc.supabase.co/storage/v1/object/public/videos/MarketingVideo3_poster.jpg"
             style={{ maxHeight: '600px' }}
           >
             <source
-              src="https://gntqrebxmpdjyuxztwww.supabase.co/storage/v1/object/public/videos/MarketingVideo3.mp4"
+              src="https://lixvcebtwusmaipodcpc.supabase.co/storage/v1/object/public/videos/MarketingVideo3.mp4"
               type="video/mp4"
             />
             Your browser does not support the video tag.
@@ -80,7 +80,7 @@ export function FounderStory() {
                 style={{ maxHeight: '600px' }}
               >
                 <source
-                  src="https://gntqrebxmpdjyuxztwww.supabase.co/storage/v1/object/public/videos/FounderStoryVideo.mp4"
+                  src="https://lixvcebtwusmaipodcpc.supabase.co/storage/v1/object/public/videos/FounderStoryVideo.mp4"
                   type="video/mp4"
                 />
                 Your browser does not support the video tag.

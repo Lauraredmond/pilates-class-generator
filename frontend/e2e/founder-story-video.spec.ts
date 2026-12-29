@@ -23,17 +23,19 @@ test.describe('Founder Story Video', () => {
     await page.goto('/founder-story');
 
     // Wait for page to load
-    await expect(page.locator('h1:has-text("The Founder\'s Story")')).toBeVisible();
+    await expect(page.locator('h1:has-text("My Story")')).toBeVisible();
 
-    // Check if video element exists
-    const video = page.locator('video');
+    // Check if video element exists (page has marketing + founder videos)
+    const video = page.locator('video').first();
     await expect(video).toBeVisible({ timeout: 10000 });
 
-    // Verify video source URL
-    const videoSource = page.locator('video source');
-    await expect(videoSource).toHaveAttribute(
+    // Verify the founder video source points at the Supabase PROD bucket
+    const founderSource = page.locator(
+      'video source[src*="FounderStoryVideo.mp4"]'
+    );
+    await expect(founderSource).toHaveAttribute(
       'src',
-      'https://pilates-movement-videos.s3.us-east-1.amazonaws.com/FounderStoryVideo.mp4'
+      'https://lixvcebtwusmaipodcpc.supabase.co/storage/v1/object/public/videos/FounderStoryVideo.mp4'
     );
 
     // Check that video has controls
