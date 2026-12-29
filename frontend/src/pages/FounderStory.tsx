@@ -77,6 +77,7 @@ export function FounderStory() {
                 className="w-full rounded-lg shadow-2xl border border-cream/20"
                 controls
                 preload="auto"
+                poster="https://lixvcebtwusmaipodcpc.supabase.co/storage/v1/object/public/videos/FounderStoryVideo_poster.jpg"
                 style={{ maxHeight: '600px' }}
               >
                 <source

@@ -51,32 +51,10 @@ export function SequenceResultsTab({ data }: SequenceResultsTabProps) {
         <h4 className="text-sm font-semibold text-cream mb-3">Movement Sequence</h4>
         <div className="space-y-2">
           {data.movements.map((item, index) => {
-            const isTransition = item.type === 'transition';
-
-            if (isTransition) {
-              // Render transition
-              return (
-                <div
-                  key={`transition-${index}`}
-                  className="bg-burgundy/50 border border-cream/20 rounded-lg p-3 border-l-4 border-l-cream/40"
-                >
-                  <div className="flex items-center justify-between gap-4">
-                    <div className="flex-1">
-                      <div className="flex items-center gap-2">
-                        <svg className="w-4 h-4 text-cream/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                        </svg>
-                        <p className="text-sm italic text-cream/70">{item.narrative || `Transition: ${item.from_position} → ${item.to_position}`}</p>
-                      </div>
-                    </div>
-                    <div className="text-right">
-                      <p className="text-sm font-semibold text-cream/60">
-                        {formatDuration(item.duration_seconds)}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              );
+            // Transitions are summarised in the stats above; skip rendering them
+            // individually to keep the sequence list clean.
+            if (item.type === 'transition') {
+              return null;
             }
 
             // Render movement
@@ -126,27 +104,6 @@ export function SequenceResultsTab({ data }: SequenceResultsTabProps) {
         </div>
       </div>
 
-      {/* Muscle Balance Chart */}
-      <div className="bg-burgundy-dark border border-cream/30 rounded-lg p-4">
-        <h4 className="text-sm font-semibold text-cream mb-3">Muscle Group Balance</h4>
-        <div className="space-y-2">
-          {Object.entries(data.muscle_balance).map(([muscle, percentage]) => (
-            <div key={muscle}>
-              <div className="flex justify-between text-xs text-cream/60 mb-1">
-                <span className="capitalize">{muscle}</span>
-                <span>{Math.round(percentage)}%</span>
-              </div>
-              <div className="w-full bg-burgundy rounded-full h-2">
-                <div
-                  className="bg-energy-gradient h-2 rounded-full transition-all"
-                  style={{ width: `${percentage}%` }}
-                />
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
       {/* Watch Points Summary */}
       {(() => {
         const movementsWithWatchPoints = data.movements.filter(
@@ -193,6 +150,27 @@ export function SequenceResultsTab({ data }: SequenceResultsTabProps) {
           </div>
         );
       })()}
+
+      {/* Muscle Balance Chart */}
+      <div className="bg-burgundy-dark border border-cream/30 rounded-lg p-4">
+        <h4 className="text-sm font-semibold text-cream mb-3">Muscle Group Balance</h4>
+        <div className="space-y-2">
+          {Object.entries(data.muscle_balance).map(([muscle, percentage]) => (
+            <div key={muscle}>
+              <div className="flex justify-between text-xs text-cream/60 mb-1">
+                <span className="capitalize">{muscle}</span>
+                <span>{Math.round(percentage)}%</span>
+              </div>
+              <div className="w-full bg-burgundy rounded-full h-2">
+                <div
+                  className="bg-energy-gradient h-2 rounded-full transition-all"
+                  style={{ width: `${percentage}%` }}
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }
