@@ -1068,15 +1068,15 @@ export function Settings() {
 
                   <div className="flex items-center justify-between p-4 bg-burgundy/10 rounded">
                     <div>
-                      <div className="font-medium text-cream">Cookie consent</div>
-                      <div className="text-sm text-cream/60">Review or change your cookie choices</div>
+                      <div className="font-medium text-cream">Cookie notice</div>
+                      <div className="text-sm text-cream/60">We use essential cookies only. Show the notice again.</div>
                     </div>
                     <button
                       type="button"
                       onClick={() => { resetConsent(); }}
                       className="rounded-lg border border-cream/40 px-3 py-1.5 text-sm font-semibold text-cream hover:bg-cream/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-cream/60"
                     >
-                      Manage cookies
+                      Show notice
                     </button>
                   </div>
 
