@@ -57,7 +57,7 @@ export function MedicalDisclaimer({ onAccept, onReject }: MedicalDisclaimerProps
                 type="checkbox"
                 checked={confirmsEligible}
                 onChange={(e) => setConfirmsEligible(e.target.checked)}
-                className="mt-0.5 w-5 h-5 text-burgundy accent-burgundy"
+                className="mt-0.5 w-5 h-5 flex-shrink-0 rounded border-2 border-burgundy/50 bg-white accent-burgundy"
               />
               <span className="text-sm font-semibold text-amber-900">
                 I&rsquo;m 16 or over, and I&rsquo;m not pregnant or within 12 weeks of giving birth
@@ -68,7 +68,7 @@ export function MedicalDisclaimer({ onAccept, onReject }: MedicalDisclaimerProps
 
           {/* Steps 2 & 3 — brighten/enable once eligibility is confirmed */}
           <div className={gatedClass} aria-hidden={!confirmsEligible}>
-            <div className="bg-cream/50 border border-burgundy/30 rounded-lg p-4">
+            <div className="bg-cream border border-burgundy/30 rounded-lg p-4">
               <h3 className="font-bold text-burgundy mb-2">Medical disclaimer</h3>
               <div className="text-sm space-y-2 text-charcoal max-h-40 md:max-h-52 overflow-y-auto pr-2">
                 <p>
@@ -101,10 +101,10 @@ export function MedicalDisclaimer({ onAccept, onReject }: MedicalDisclaimerProps
                   checked={hasReadDisclaimer}
                   onChange={(e) => setHasReadDisclaimer(e.target.checked)}
                   disabled={!confirmsEligible}
-                  className="mt-0.5 w-5 h-5 text-burgundy accent-burgundy"
+                  className="mt-0.5 w-5 h-5 flex-shrink-0 rounded border-2 border-burgundy/50 bg-white accent-burgundy"
                 />
                 <span className="text-sm text-cream">
-                  I&rsquo;ve read and understood the disclaimer above
+                  I have read and understood the entire medical disclaimer above
                 </span>
               </label>
               <label className="flex items-start gap-3 cursor-pointer">
@@ -113,10 +113,11 @@ export function MedicalDisclaimer({ onAccept, onReject }: MedicalDisclaimerProps
                   checked={acceptsTerms}
                   onChange={(e) => setAcceptsTerms(e.target.checked)}
                   disabled={!confirmsEligible}
-                  className="mt-0.5 w-5 h-5 text-burgundy accent-burgundy"
+                  className="mt-0.5 w-5 h-5 flex-shrink-0 rounded border-2 border-burgundy/50 bg-white accent-burgundy"
                 />
                 <span className="text-sm text-cream font-semibold">
-                  I have clearance where needed and accept the risks of using this app
+                  I have appropriate medical clearance where needed, and I understand and accept the
+                  risks associated with using this application.
                 </span>
               </label>
             </div>
