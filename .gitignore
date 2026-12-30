@@ -12,6 +12,9 @@ __pycache__/
 .Python
 env/
 venv/
+venv*/
+*venv*/
+*-backup/
 ENV/
 build/
 dist/
