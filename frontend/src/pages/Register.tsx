@@ -599,16 +599,15 @@ export function Register() {
               Important Health & Age Guidance
             </h3>
             <p className="text-sm text-amber-900 mb-2">
-              For users <strong>aged 16 and over</strong>. Get professional clearance first if any of these apply:
+              For users <strong>aged 16 and over</strong>. Some conditions make certain movements
+              unsafe &mdash; get clearance from your <strong>GP, gynaecologist, or health professional</strong>
+              before starting if any of these apply:
             </p>
-            <ul className="list-disc list-inside space-y-1 text-sm text-amber-900 mb-3">
+            <ul className="list-disc list-inside space-y-1 text-sm text-amber-900">
               <li><strong>Pregnant beyond the first trimester</strong></li>
               <li><strong>Less than 12 weeks postpartum</strong>, or your <strong>12-week postnatal check</strong> is not yet complete</li>
               <li>Diagnosed with <strong>abdominal separation (diastasis recti)</strong></li>
             </ul>
-            <p className="text-sm text-amber-900 font-medium">
-              Starting without clearance may strain the pelvic floor or abdominal wall. Consult your <strong>GP, gynaecologist, or health professional</strong>.
-            </p>
           </div>
 
           {/* Safety Confirmation Checkbox */}
