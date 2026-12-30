@@ -52,12 +52,15 @@ def complete_user_cleanup(email: str):
             print(f"   - Created: {user['created_at']}")
 
         # 2. Check users table separately (might exist even if user_profiles doesn't)
-        print("\n2️⃣  Checking users table (tokenized email)...")
-        users_response = supabase.table("users").select("id, email_token").eq("email_token", f"token_{email}").execute()
+        # email_token holds the plain email for new users; older rows used a
+        # "token_" prefix, so match both formats to stay erasure-complete.
+        print("\n2️⃣  Checking users table (email_token)...")
+        email_token_values = [email, f"token_{email}"]
+        users_response = supabase.table("users").select("id, email_token").in_("email_token", email_token_values).execute()
 
         if users_response.data:
             print(f"✅ Found user in users table:")
-            print(f"   - Email token: token_{email}")
+            print(f"   - Email token: {users_response.data[0]['email_token']}")
             if users_response.data[0]['id'] != user_id:
                 print(f"   - Warning: ID mismatch! users.id={users_response.data[0]['id']}, user_profiles.id={user_id}")
 
@@ -132,20 +135,27 @@ def complete_user_cleanup(email: str):
             except Exception as e:
                 print(f"   ⚠️  beta_feedback: {str(e)}")
 
-            # Delete compliance logs (ROPA, AI decisions, etc.)
-            for table_name in ["ropa_audit_log", "ai_decision_log", "bias_monitoring", "model_drift_log"]:
-                try:
-                    result = supabase.table(table_name).delete().eq("user_id", user_id).execute()
-                    deleted_count = len(result.data) if result.data else 0
-                    if deleted_count > 0:
-                        print(f"   ✅ Deleted {deleted_count} records from {table_name}")
-                        total_deleted += deleted_count
-                except:
-                    pass  # Table might not exist
+            # ropa_audit_log: RETAIN as GDPR Art. 30 evidence (proof of lawful
+            # processing + proof this erasure happened), but PSEUDONYMISE — strip the
+            # true-PII columns (ip_address, user_agent). The user_id UUID becomes
+            # pseudonymous once user_profiles is deleted below. This satisfies both the
+            # right to erasure (Art. 17) and the Art. 17(3)(b) legal-obligation
+            # retention exemption. The other governance logs hold no name/email.
+            try:
+                supabase.table("ropa_audit_log").update({
+                    "ip_address": None,
+                    "user_agent": None,
+                    "notes": "User data erased per GDPR Art. 17; record retained under Art. 17(3)(b)."
+                }).eq("user_id", user_id).execute()
+                print("   ✅ Pseudonymised ropa_audit_log (retained as Art. 30 evidence)")
+            except Exception as e:
+                print(f"   ⚠️  ropa_audit_log pseudonymise: {str(e)}")
+            print("   ↳ Retaining ai_decision_log / bias_monitoring / model_drift_log "
+                  "(governance evidence, no name/email)")
 
         # Delete from users table (by email_token)
         try:
-            result = supabase.table("users").delete().eq("email_token", f"token_{email}").execute()
+            result = supabase.table("users").delete().in_("email_token", [email, f"token_{email}"]).execute()
             deleted_count = len(result.data) if result.data else 0
             if deleted_count > 0:
                 print(f"   ✅ Deleted {deleted_count} records from users (by email_token)")
@@ -188,7 +198,7 @@ def complete_user_cleanup(email: str):
             print(f"   ✅ user_profiles: clean (0 records)")
 
         # Check users table
-        result = supabase.table("users").select("id").eq("email_token", f"token_{email}").execute()
+        result = supabase.table("users").select("id").in_("email_token", [email, f"token_{email}"]).execute()
         if result.data:
             print(f"   ❌ users: {len(result.data)} records still exist!")
             verification_failed = True

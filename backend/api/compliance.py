@@ -1673,9 +1673,7 @@ async def get_privacy_policy():
         'effective_date': '2025-11-25',
         'last_updated': '2025-11-25',
         'summary': 'Bassline Pilates Privacy Policy',
-        'full_policy_url': 'https://bassline.com/privacy',  # Update with real URL
-        'gdpr_compliant': True,
-        'eu_ai_act_compliant': True,
+        'full_policy_url': 'https://trybassline.ie/privacy',
         'contact': 'laura.redm@gmail.com'
     }
 

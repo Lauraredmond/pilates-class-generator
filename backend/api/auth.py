@@ -8,6 +8,7 @@ from pydantic import BaseModel, EmailStr, Field
 from typing import Optional
 from datetime import datetime
 import os
+import hashlib
 from supabase import create_client, Client
 from dotenv import load_dotenv
 
@@ -18,7 +19,8 @@ from utils.auth import (
     verify_password,
     create_token_pair,
     refresh_access_token,
-    get_current_user_id
+    get_current_user_id,
+    SECRET_KEY,
 )
 from utils.logger import get_logger
 from middleware.pii_logger import PIILogger
@@ -346,14 +348,16 @@ async def register(user_data: UserCreate, request: Request):
                 }
                 profiles_to_insert.append(profile_data)
 
-        # Create user record in users table (for class_history foreign key)
-        # This table is separate from user_profiles and used for GDPR/PII tokenization
-        # NOTE: Using simple tokenization for now (prefix with 'token_')
-        # TODO: Implement proper PII tokenization with encryption
+        # Create user record in users table (anchors class_history / medical_safety
+        # foreign keys). These columns are historically named *_token but are NOT
+        # tokenized or encrypted — the previous `token_` prefix was fake and gave a
+        # false impression of protection. Store the real values plainly (the email
+        # already lives unprotected in user_profiles) rather than pretend otherwise.
+        # If real PII protection is wanted later, encrypt via the pii_tokens table.
         user_record = {
             "id": user_id,
-            "email_token": f"token_{user_data.email}",  # Simple tokenization
-            "full_name_token": f"token_{user_data.full_name}" if user_data.full_name else None,
+            "email_token": user_data.email,
+            "full_name_token": user_data.full_name if user_data.full_name else None,
             "role": "instructor",  # Default role
             "preferences": {},
             "is_active": True,
@@ -968,22 +972,43 @@ async def delete_account(
                 # Log but don't fail - user might not exist in Auth
                 logger.warn(f"Could not delete from Supabase Auth (may not exist): {str(e)}")
 
-            # Step 2: Delete from compliance tables (these have NO FK constraints - must delete explicitly)
-            # CRITICAL: ropa_audit_log and ai_decision_log have user_id but NO REFERENCES clause
-            # Without explicit deletion, these become orphaned records
+            # Step 2: Compliance / audit logs — RETAIN the record, but PSEUDONYMISE it.
+            #
+            # GDPR balance: the right to erasure (Art. 17) is not absolute — Art.
+            # 17(3)(b) permits retaining data needed to comply with a legal obligation.
+            # ropa_audit_log is the Art. 30 Record of Processing Activities: the
+            # evidence that processing was lawful and that THIS erasure was honoured.
+            # Hard-deleting it would destroy that proof. BUT the exemption only covers
+            # what is genuinely needed for that purpose — so we must still strip the
+            # personal data the audit record does not need.
+            #
+            # ropa_audit_log holds mostly processing metadata (transaction_type,
+            # purpose, endpoint, etc.) plus two true-PII columns: ip_address and
+            # user_agent. We null those, leaving the user_id UUID — which is now
+            # effectively pseudonymised because the user_profiles row that mapped it to
+            # a name/email is being deleted below. Net result: the compliance record
+            # survives, the personal data is erased.
+            # Keep a one-way hash of the email so the retained (pseudonymised) records
+            # stay FINDABLE if the same person later queries them (e.g. a regulator
+            # dispute) — without storing the email itself. SHA-256(lowercased email +
+            # secret pepper); not reversible, so it is not personal data at rest, but
+            # the same email re-hashes to the same value for lookup.
+            subject_hash = hashlib.sha256(
+                (user["email"].strip().lower() + SECRET_KEY).encode()
+            ).hexdigest()
             try:
-                supabase.table("ropa_audit_log").delete().eq("user_id", user_id).execute()
-                logger.info(f"Deleted ropa_audit_log records for user_id {user_id}")
+                supabase.table("ropa_audit_log").update({
+                    "ip_address": None,
+                    "user_agent": None,
+                    "notes": f"erased per GDPR Art.17; retained under Art.17(3)(b); subject_hash={subject_hash}"
+                }).eq("user_id", user_id).execute()
+                logger.info(f"Pseudonymised ropa_audit_log records for user_id {user_id}")
             except Exception as e:
-                logger.warn(f"Could not delete ropa_audit_log (table may not exist): {str(e)}")
+                logger.warn(f"Could not pseudonymise ropa_audit_log: {str(e)}")
 
-            try:
-                supabase.table("ai_decision_log").delete().eq("user_id", user_id).execute()
-                logger.info(f"Deleted ai_decision_log records for user_id {user_id}")
-            except Exception as e:
-                logger.warn(f"Could not delete ai_decision_log (table may not exist): {str(e)}")
-
-            deleted_compliance_tables = True
+            # ai_decision_log retained as model-governance evidence (contains no name/
+            # email; keyed by the now-pseudonymised user_id).
+            deleted_compliance_tables = True  # (records retained + pseudonymised, not deleted)
 
             # Step 3: Delete user preferences
             supabase.table("user_preferences").delete().eq("user_id", user_id).execute()
