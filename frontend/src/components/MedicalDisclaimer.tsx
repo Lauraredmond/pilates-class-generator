@@ -69,27 +69,48 @@ export function MedicalDisclaimer({ onAccept, onReject }: MedicalDisclaimerProps
           {/* Steps 2 & 3 — brighten/enable once eligibility is confirmed */}
           <div className={gatedClass} aria-hidden={!confirmsEligible}>
             <div className="bg-cream border border-burgundy/30 rounded-lg p-4">
-              <h3 className="font-bold text-burgundy mb-2">Medical disclaimer</h3>
-              <div className="text-sm space-y-2 text-charcoal max-h-40 md:max-h-52 overflow-y-auto pr-2">
+              <h3 className="font-bold text-burgundy mb-3">Medical Disclaimer</h3>
+              <div className="text-sm space-y-2 text-charcoal max-h-40 md:max-h-60 overflow-y-auto pr-2">
                 <p>
-                  For certified instructors and experienced practitioners. Not a substitute for
-                  medical advice, diagnosis, or treatment.
+                  <strong>IMPORTANT: READ CAREFULLY</strong>
                 </p>
-                <p className="font-semibold text-amber-800">Take care if you:</p>
+                <p>
+                  This Pilates class planning application is designed for use by certified Pilates
+                  instructors and experienced practitioners ONLY. It is not a substitute for
+                  professional medical advice, diagnosis, or treatment.
+                </p>
+                <p className="font-semibold text-amber-800">
+                  This app may not be suitable if:
+                </p>
                 <ul className="list-disc list-inside space-y-1 pl-4">
-                  <li>Have untreated injuries or medical conditions</li>
-                  <li>Haven&rsquo;t had physician clearance to exercise</li>
-                  <li>Are new to Pilates without professional instruction</li>
+                  <li>You are pregnant, could be pregnant, or have given birth within the last 12 weeks</li>
+                  <li>You have any untreated injuries or medical conditions</li>
+                  <li>You have not consulted with a physician before beginning exercise</li>
+                  <li>You are new to Pilates and have not received professional instruction</li>
                 </ul>
-                <p className="font-semibold mt-3">You acknowledge that:</p>
+                <p className="font-semibold mt-3">
+                  By using this application, you acknowledge:
+                </p>
                 <ul className="list-disc list-inside space-y-1 pl-4">
-                  <li>You&rsquo;ll stop using the app if you become pregnant or enter the early postnatal period (&lt;12 weeks)</li>
-                  <li>You have clearance to exercise and accept that improper movements can cause injury</li>
-                  <li>You&rsquo;re responsible for your own safety and that of any students</li>
-                  <li>The developers accept no liability for injury or medical complications</li>
+                  <li>
+                    You are NOT pregnant, NOT in early postnatal period (&lt;12 weeks), and will immediately discontinue use if you become pregnant or enter early postnatal period
+                  </li>
+                  <li>
+                    You have consulted with a physician and have clearance for Pilates exercise
+                  </li>
+                  <li>
+                    You understand that improper execution of Pilates movements can cause injury
+                  </li>
+                  <li>
+                    You are fully responsible for your safety and the safety of any students
+                  </li>
+                  <li>
+                    The app developers assume NO LIABILITY for injuries or medical complications
+                  </li>
                 </ul>
                 <p className="mt-3 font-semibold text-amber-800">
-                  Stop and seek medical help if you feel pain, dizziness, or discomfort.
+                  If you experience pain, dizziness, or discomfort during any movement, please stop
+                  and consult a medical professional.
                 </p>
               </div>
             </div>
