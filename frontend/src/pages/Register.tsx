@@ -600,7 +600,7 @@ export function Register() {
             </h3>
             <p className="text-sm text-amber-900 mb-2">
               For users <strong>aged 16 and over</strong>. Some conditions make certain movements
-              unsafe &mdash; get clearance from your <strong>GP, gynaecologist, or health professional</strong>
+              unsafe. Get clearance from your <strong>GP, gynaecologist, or health professional</strong>
               before starting if any of these apply:
             </p>
             <ul className="list-disc list-inside space-y-1 text-sm text-amber-900">
