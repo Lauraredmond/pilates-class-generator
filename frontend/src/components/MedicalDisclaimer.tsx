@@ -106,7 +106,7 @@ export function MedicalDisclaimer({ onAccept, onReject }: MedicalDisclaimerProps
             {isPregnant === false && (
               <div className="bg-green-50 border border-green-600 rounded p-3 mt-4">
                 <p className="text-green-900 text-sm">
-                  ✓ Pregnancy and postnatal exclusion confirmed. You may proceed with the disclaimer.
+                  ✓ Thanks — please read and accept the disclaimer below to continue.
                 </p>
               </div>
             )}
@@ -130,7 +130,6 @@ export function MedicalDisclaimer({ onAccept, onReject }: MedicalDisclaimerProps
                     This app may not be suitable if:
                   </p>
                   <ul className="list-disc list-inside space-y-1 pl-4">
-                    <li>You are pregnant, could be pregnant, or have given birth within the last 12 weeks</li>
                     <li>You have any untreated injuries or medical conditions</li>
                     <li>You have not consulted with a physician before beginning exercise</li>
                     <li>You are new to Pilates and have not received professional instruction</li>
@@ -140,7 +139,7 @@ export function MedicalDisclaimer({ onAccept, onReject }: MedicalDisclaimerProps
                   </p>
                   <ul className="list-disc list-inside space-y-1 pl-4">
                     <li>
-                      You are NOT pregnant, NOT in early postnatal period (&lt;12 weeks), and will immediately discontinue use if you become pregnant or enter early postnatal period
+                      You will immediately discontinue use if you become pregnant or enter the early postnatal period (&lt;12 weeks)
                     </li>
                     <li>
                       You have consulted with a physician and have clearance for Pilates exercise
@@ -184,7 +183,7 @@ export function MedicalDisclaimer({ onAccept, onReject }: MedicalDisclaimerProps
                     className="mt-1 w-5 h-5 text-burgundy accent-burgundy"
                   />
                   <span className="text-sm text-cream font-semibold">
-                    I confirm that I am not pregnant or in the early postnatal period (less than 12 weeks postpartum), and have received appropriate medical clearance if applicable. I understand and accept the risks associated with using this application.
+                    I have appropriate medical clearance where needed, and I understand and accept the risks associated with using this application.
                   </span>
                 </label>
               </div>
