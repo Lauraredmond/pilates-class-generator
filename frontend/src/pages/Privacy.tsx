@@ -189,13 +189,25 @@ export function Privacy() {
           {/* Cookies */}
           <section>
             <h2 className="text-2xl font-semibold text-cream mb-4">10. Cookies and Tracking</h2>
-            <p>We use the following cookies:</p>
-            <ul className="list-disc list-inside ml-4 space-y-2">
-              <li><strong>Essential Cookies:</strong> Authentication tokens, session management (cannot be disabled)</li>
-              <li><strong>Analytics Cookies:</strong> Usage statistics, feature adoption (can be disabled in Settings)</li>
-            </ul>
+            <p>
+              We use only <strong>essential cookies</strong> — authentication tokens and
+              session management needed to keep you signed in and run the app. These are
+              strictly necessary to provide the service and cannot be disabled.
+            </p>
             <p className="mt-4">
-              We do NOT use third-party advertising cookies or tracking pixels.
+              We do <strong>not</strong> currently use analytics cookies, third-party
+              advertising cookies, or tracking pixels. We do not profile you or track your
+              behaviour across sites.
+            </p>
+            <p className="mt-4">
+              The practice statistics you see on your Analytics page are generated from your
+              own saved classes and are part of the service you signed up for — they are not
+              produced by tracking cookies.
+            </p>
+            <p className="mt-4">
+              If we ever introduce optional analytics in future, we will ask for your
+              consent first via a cookie banner, and nothing non-essential will be set unless
+              you choose to accept. You will always be able to change that choice.
             </p>
           </section>
 
