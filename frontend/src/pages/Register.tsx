@@ -607,7 +607,7 @@ export function Register() {
               <li>Diagnosed with <strong>abdominal separation (diastasis recti)</strong></li>
             </ul>
             <p className="text-sm text-amber-900 font-medium">
-              Starting without clearance may strain the pelvic floor or abdominal wall. Consult your <strong>GP, obstetrician, midwife, or women's health physiotherapist</strong>.
+              Starting without clearance may strain the pelvic floor or abdominal wall. Consult your <strong>GP, gynaecologist, or health professional</strong>.
             </p>
           </div>
 
