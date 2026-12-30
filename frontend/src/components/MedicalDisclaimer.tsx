@@ -28,7 +28,7 @@ export function MedicalDisclaimer({ onAccept, onReject }: MedicalDisclaimerProps
   // Everything below eligibility is dimmed + inert until eligibility is confirmed.
   const gatedClass = confirmsEligible
     ? 'opacity-100 transition-opacity duration-300'
-    : 'opacity-40 pointer-events-none transition-opacity duration-300';
+    : 'opacity-60 pointer-events-none transition-opacity duration-300';
 
   return (
     <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4 overflow-y-auto">
@@ -116,8 +116,9 @@ export function MedicalDisclaimer({ onAccept, onReject }: MedicalDisclaimerProps
                   className="mt-0.5 w-5 h-5 flex-shrink-0 rounded border-2 border-burgundy/50 bg-white accent-burgundy"
                 />
                 <span className="text-sm text-cream font-semibold">
-                  I have appropriate medical clearance where needed, and I understand and accept the
-                  risks associated with using this application.
+                  I confirm that I am not pregnant or in the early postnatal period (less than 12
+                  weeks postpartum), and have received appropriate medical clearance if applicable.
+                  I understand and accept the risks associated with using this application.
                 </span>
               </label>
             </div>
