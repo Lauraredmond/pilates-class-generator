@@ -19,11 +19,17 @@ export function MedicalDisclaimer({ onAccept, onReject }: MedicalDisclaimerProps
   const [hasReadDisclaimer, setHasReadDisclaimer] = useState(false);
   const [acceptsTerms, setAcceptsTerms] = useState(false);
 
-  const handlePregnancyResponse = (pregnant: boolean) => {
-    setIsPregnant(pregnant);
+  // The question is framed positively (Yes = I meet the criteria = continue).
+  // "confirmsEligible === false" means the user does NOT meet them, i.e. they are
+  // pregnant / early-postnatal / under 16 — a hard stop. `isPregnant` is kept as
+  // the internal flag name for that excluded state to minimise downstream changes.
+  const confirmsEligible = isPregnant === null ? null : !isPregnant;
 
-    // If pregnant, immediately reject and show exclusion message
-    if (pregnant) {
+  const handleEligibilityResponse = (eligible: boolean) => {
+    // eligible === false  -> excluded (treated as the blocked state)
+    setIsPregnant(!eligible);
+
+    if (!eligible) {
       setTimeout(() => {
         onReject();
       }, 100);
@@ -49,20 +55,22 @@ export function MedicalDisclaimer({ onAccept, onReject }: MedicalDisclaimerProps
             </h3>
 
             <p className="text-sm md:text-base text-amber-900 mb-3 md:mb-4">
-              Are you currently pregnant, could you be pregnant, or have you given birth within the last 12 weeks?
+              Please confirm that <strong>all</strong> of the following are true: you are
+              <strong> 16 or over</strong>, you are <strong>not pregnant</strong> (and could not be),
+              and you <strong>have not given birth within the last 12 weeks</strong>.
             </p>
 
-            {isPregnant === null && (
+            {confirmsEligible === null && (
               <div className="flex flex-col md:flex-row gap-3 md:gap-4">
                 <Button
-                  onClick={() => handlePregnancyResponse(true)}
-                  className="bg-red-600 hover:bg-red-700 text-white flex-1 text-sm md:text-base py-3"
+                  onClick={() => handleEligibilityResponse(true)}
+                  className="bg-green-600 hover:bg-green-700 text-white flex-1 text-sm md:text-base py-3"
                 >
-                  Yes
+                  Yes — all true, continue
                 </Button>
                 <Button
-                  onClick={() => handlePregnancyResponse(false)}
-                  className="bg-green-600 hover:bg-green-700 text-white flex-1 text-sm md:text-base py-3"
+                  onClick={() => handleEligibilityResponse(false)}
+                  className="bg-red-600 hover:bg-red-700 text-white flex-1 text-sm md:text-base py-3"
                 >
                   No
                 </Button>
@@ -75,7 +83,7 @@ export function MedicalDisclaimer({ onAccept, onReject }: MedicalDisclaimerProps
                   This app is not suitable for you at this time
                 </h4>
                 <p className="text-amber-900 mb-3">
-                  This application is designed for general Pilates practice and is not appropriate during pregnancy or the early postnatal period (first 12 weeks after giving birth).
+                  This application is for users aged 16 and over, and is not appropriate during pregnancy or the early postnatal period (first 12 weeks after giving birth).
                 </p>
                 <p className="text-amber-900 mb-3">
                   <strong>During pregnancy:</strong> Pilates can be wonderfully beneficial, but it requires professional, in-person guidance from a qualified prenatal Pilates instructor who can assess your specific needs and provide appropriate modifications for your stage of pregnancy.
