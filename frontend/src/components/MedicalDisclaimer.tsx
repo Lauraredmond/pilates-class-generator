@@ -48,8 +48,9 @@ export function MedicalDisclaimer({ onAccept, onReject }: MedicalDisclaimerProps
               Pregnancy, postnatal &amp; age
             </h3>
             <p className="text-sm text-amber-900 mb-3">
-              Not suitable under 16, during pregnancy, or within 12 weeks of giving birth without
-              clearance from your GP, obstetrician, midwife, or women&rsquo;s health physiotherapist.
+              Not suitable for users under 16 years of age. During pregnancy, or within 12 weeks of
+              giving birth, use only with clearance from your GP, obstetrician, midwife, or
+              women&rsquo;s health physiotherapist.
             </p>
             <label className="flex items-start gap-3 cursor-pointer">
               <input
@@ -59,8 +60,8 @@ export function MedicalDisclaimer({ onAccept, onReject }: MedicalDisclaimerProps
                 className="mt-0.5 w-5 h-5 text-burgundy accent-burgundy"
               />
               <span className="text-sm font-semibold text-amber-900">
-                I&rsquo;m 16+, not pregnant, and not within 12 weeks of giving birth &mdash; or I have
-                medical clearance.
+                I&rsquo;m 16 or over, and I&rsquo;m not pregnant or within 12 weeks of giving birth
+                (or I have medical clearance for this).
               </span>
             </label>
           </div>
