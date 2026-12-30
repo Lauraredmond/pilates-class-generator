@@ -599,24 +599,15 @@ export function Register() {
               Important Health & Age Guidance
             </h3>
             <p className="text-sm text-amber-900 mb-2">
-              This programme is intended for users <strong>aged 16 and over</strong>.
-            </p>
-            <p className="text-sm text-amber-900 mb-2">
-              It is not suitable without professional clearance if any of the following apply to you:
+              For users <strong>aged 16 and over</strong>. Get professional clearance first if any of these apply:
             </p>
             <ul className="list-disc list-inside space-y-1 text-sm text-amber-900 mb-3">
-              <li>You are <strong>pregnant beyond the first trimester</strong></li>
-              <li>You have <strong>given birth within the last 12 weeks</strong></li>
-              <li>You have been diagnosed with <strong>abdominal separation (diastasis recti)</strong></li>
+              <li><strong>Pregnant beyond the first trimester</strong></li>
+              <li><strong>Less than 12 weeks postpartum</strong>, or your <strong>12-week postnatal check</strong> is not yet complete</li>
+              <li>Diagnosed with <strong>abdominal separation (diastasis recti)</strong></li>
             </ul>
-            <p className="text-sm text-amber-900 mb-2">
-              If any of the above apply, please seek guidance from your <strong>GP, obstetrician, midwife, or women's health physiotherapist</strong> before using this app.
-            </p>
-            <p className="text-sm text-amber-900 mb-2">
-              For postnatal users, a minimum of <strong>12 weeks postpartum</strong> and completion of your <strong>12-week postnatal check</strong> is required before beginning this programme.
-            </p>
             <p className="text-sm text-amber-900 font-medium">
-              Starting too early or without appropriate clearance may place unnecessary strain on the pelvic floor or abdominal wall.
+              Starting without clearance may strain the pelvic floor or abdominal wall. Consult your <strong>GP, obstetrician, midwife, or women's health physiotherapist</strong>.
             </p>
           </div>
 
