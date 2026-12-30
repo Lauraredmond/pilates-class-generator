@@ -16,6 +16,7 @@ import { ResetPassword } from './pages/ResetPassword';
 import { ResetPasswordConfirm } from './pages/ResetPasswordConfirm';
 import { EmailConfirm } from './pages/EmailConfirm';
 import { MedicalDisclaimer } from './components/MedicalDisclaimer';
+import { CookieConsentBanner } from './components/CookieConsentBanner';
 // Legal policy pages (public access)
 import { PrivacyPolicy } from './pages/PrivacyPolicy';
 import { BetaAgreement } from './pages/BetaAgreement';
@@ -280,6 +281,8 @@ function App() {
           </ProtectedRoute>
         } />
       </Routes>
+      {/* Global cookie-consent banner — shows on every route until a choice is made */}
+      <CookieConsentBanner />
     </BrowserRouter>
   );
 }

@@ -4,6 +4,7 @@ import { useAuth } from '../context/AuthContext';
 import axios from 'axios';
 import { Trash2, AlertTriangle, Key, CheckCircle, Bell, Shield, Settings as SettingsIcon, FileDown, Info, Database, Download, ChevronDown, ChevronUp, X, MessageSquare, FileText, Wrench } from 'lucide-react';
 import { logger } from '../utils/logger';
+import { resetConsent } from '../utils/cookieConsent';
 import { RecordingModeManager } from '../components/recording-mode/RecordingModeManager';
 import { DebugPanel } from '../components/DebugPanel';
 import { EarlySkipAnalytics } from '../components/settings/EarlySkipAnalytics';
@@ -1064,6 +1065,20 @@ export function Settings() {
                       className="w-5 h-5 text-burgundy focus:ring-burgundy border-cream/30 rounded"
                     />
                   </label>
+
+                  <div className="flex items-center justify-between p-4 bg-burgundy/10 rounded">
+                    <div>
+                      <div className="font-medium text-cream">Cookie consent</div>
+                      <div className="text-sm text-cream/60">Review or change your cookie choices</div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => { resetConsent(); }}
+                      className="rounded-lg border border-cream/40 px-3 py-1.5 text-sm font-semibold text-cream hover:bg-cream/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-cream/60"
+                    >
+                      Manage cookies
+                    </button>
+                  </div>
 
                   <label className="flex items-center justify-between p-4 bg-burgundy/10 rounded cursor-pointer hover:bg-burgundy/20 transition-colors">
                     <div>
