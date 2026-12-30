@@ -76,17 +76,16 @@ export function MedicalDisclaimer({ onAccept, onReject }: MedicalDisclaimerProps
                 </p>
                 <p>
                   This Pilates class planning application is designed for use by certified Pilates
-                  instructors and experienced practitioners ONLY. It is not a substitute for
-                  professional medical advice, diagnosis, or treatment.
+                  instructors and experienced practitioners ONLY.
                 </p>
                 <p className="font-semibold text-amber-800">
                   This app may not be suitable if:
                 </p>
                 <ul className="list-disc list-inside space-y-1 pl-4">
-                  <li>You are pregnant, could be pregnant, or have given birth within the last 12 weeks</li>
                   <li>You have any untreated injuries or medical conditions</li>
                   <li>You have not consulted with a physician before beginning exercise</li>
                   <li>You are new to Pilates and have not received professional instruction</li>
+                  <li>You are pregnant, could be pregnant, have given birth within the last 12 weeks, or have abdominal separation (diastasis recti) (as stated above)</li>
                 </ul>
                 <p className="font-semibold mt-3">
                   By using this application, you acknowledge:
