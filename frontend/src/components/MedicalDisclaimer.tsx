@@ -48,9 +48,9 @@ export function MedicalDisclaimer({ onAccept, onReject }: MedicalDisclaimerProps
               Pregnancy, postnatal &amp; age
             </h3>
             <p className="text-sm text-amber-900 mb-3">
-              Not suitable for users under 16 years of age. During pregnancy, or within 12 weeks of
-              giving birth, use only with clearance from your GP, obstetrician, midwife, or
-              women&rsquo;s health physiotherapist.
+              Not suitable for users under 16 years of age. If pregnant, or you have given birth
+              within the last 12 weeks, use only with clearance from your GP, gynaecologist, or
+              health professional.
             </p>
             <label className="flex items-start gap-3 cursor-pointer">
               <input
