@@ -618,11 +618,28 @@ async def confirm_password_reset(reset_data: PasswordResetConfirm):
                 detail="Invalid or expired reset token"
             )
 
-        # Update hashed password in our database
+        # Update hashed password in our database.
+        # Match by EMAIL, not by the Supabase Auth user id. Login looks the user up
+        # by email (see login()), and some accounts have user_profiles.id != their
+        # Supabase Auth id. Updating by auth id would silently match 0 rows for those
+        # accounts, leaving the old hash so the new password is rejected at login.
+        # Matching by email keeps reset consistent with how login reads the password.
         hashed = hash_password(reset_data.new_password)
-        supabase.table("user_profiles").update({
+        update_result = supabase.table("user_profiles").update({
             "hashed_password": hashed
-        }).eq("id", response.user.id).execute()
+        }).eq("email", response.user.email).execute()
+
+        if not update_result.data:
+            # Fail loudly instead of reporting success while login still expects the
+            # old password (0 rows = no matching profile / write blocked).
+            logger.error(
+                f"Password reset: Supabase Auth updated but user_profiles hash "
+                f"update affected 0 rows for email {response.user.email}"
+            )
+            raise HTTPException(
+                status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+                detail=ErrorMessages.PASSWORD_CHANGE_FAILED
+            )
 
         return {
             "message": "Password successfully reset"
