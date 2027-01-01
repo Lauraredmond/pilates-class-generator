@@ -1085,8 +1085,13 @@ export function ClassPlayback({
         </svg>
       </button>
 
-      {/* Main content area */}
+      {/* Main content area.
+          Portrait/desktop: vertical stack (timer -> movement -> controls).
+          Phone landscape: the timer + movement area become side-by-side (see the
+          .playback-body landscape rule in index.css) so the narrative/video stay
+          visible while the timer keeps its size. */}
       <div className="h-full flex flex-col">
+        <div className="flex-1 min-h-0 flex flex-col playback-body">
         {/* Timer Display */}
         <div className="flex-shrink-0 pt-16 playback-timer-compact">
           <TimerDisplay
@@ -1118,9 +1123,10 @@ export function ClassPlayback({
         </div>
 
         {/* Movement Display */}
-        <div className="flex-1 overflow-y-auto">
+        <div className="flex-1 overflow-y-auto playback-movement">
           <MovementDisplay item={currentItem} isPaused={isPaused} />
         </div>
+        </div>{/* /playback-body */}
 
         {/* Playback Controls */}
         <div className="flex-shrink-0">
