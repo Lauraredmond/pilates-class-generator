@@ -1088,7 +1088,7 @@ export function ClassPlayback({
       {/* Main content area */}
       <div className="h-full flex flex-col">
         {/* Timer Display */}
-        <div className="flex-shrink-0 pt-16">
+        <div className="flex-shrink-0 pt-16 playback-timer-compact">
           <TimerDisplay
             timeRemaining={timeRemaining}
             totalDuration={currentItem.duration_seconds}

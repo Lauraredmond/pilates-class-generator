@@ -619,13 +619,13 @@ export const MovementDisplay = memo(function MovementDisplay({ item, isPaused = 
   // Helper function to render teleprompter-style content
   function renderTeleprompter(narrative: string, video_url?: string) {
     return (
-      <div className="flex flex-col lg:relative h-full">
+      <div className="flex flex-col lg:relative h-full playback-landscape-split">
         {/* Picture-in-picture video (AWS CloudFront) - for all sections with video_url */}
         {/* Mobile portrait + landscape: flex item (stacks vertically) */}
         {/* Desktop (lg): absolute positioned (picture-in-picture) */}
         {/* FIX: Use lg: breakpoint (1024px) instead of md: (768px) to avoid landscape mobile issues */}
         {video_url && (
-          <div className="flex-shrink-0 lg:absolute lg:top-4 lg:right-4 lg:z-50 w-full lg:w-[375px] mb-4 lg:mb-0 rounded-lg overflow-hidden shadow-2xl border-2 border-cream/30">
+          <div className="video-container-responsive flex-shrink-0 lg:absolute lg:top-4 lg:right-4 lg:z-50 w-full lg:w-[375px] mb-4 lg:mb-0 rounded-lg overflow-hidden shadow-2xl border-2 border-cream/30">
             <video
               ref={videoRefCallback}
               src={video_url}
@@ -651,7 +651,7 @@ export const MovementDisplay = memo(function MovementDisplay({ item, isPaused = 
         <div
           ref={scrollContainerRef}
           // Mobile: flex-1 (takes remaining space), Desktop (lg): h-full (absolute sibling to video)
-          className="flex-1 lg:h-full overflow-y-auto px-4 lg:px-8 py-8 lg:py-16 flex items-start justify-center"
+          className="flex-1 lg:h-full overflow-y-auto px-4 lg:px-8 py-8 lg:py-16 flex items-start justify-center playback-narrative"
           style={{ scrollBehavior: 'auto' }}
         >
           <div className="max-w-4xl w-full">
@@ -726,13 +726,13 @@ export const MovementDisplay = memo(function MovementDisplay({ item, isPaused = 
   console.log('🎥 DEBUG: Is video_url truthy?:', ('video_url' in item && !!item.video_url));
 
   return (
-    <div className="flex flex-col lg:relative h-full">
+    <div className="flex flex-col lg:relative h-full playback-landscape-split">
       {/* Picture-in-picture video (AWS CloudFront) - only for movements with video_url */}
       {/* Mobile portrait + landscape: flex item (stacks vertically) */}
       {/* Desktop (lg): absolute positioned (picture-in-picture) */}
       {/* FIX: Use lg: breakpoint (1024px) instead of md: (768px) to avoid landscape mobile issues */}
       {'video_url' in item && item.video_url && (
-        <div className="flex-shrink-0 lg:absolute lg:top-4 lg:right-4 lg:z-50 w-full lg:w-[375px] mb-4 lg:mb-0 rounded-lg overflow-hidden shadow-2xl border-2 border-cream/30 relative">
+        <div className="video-container-responsive flex-shrink-0 lg:absolute lg:top-4 lg:right-4 lg:z-50 w-full lg:w-[375px] mb-4 lg:mb-0 rounded-lg overflow-hidden shadow-2xl border-2 border-cream/30 relative">
           {/* Loading overlay during 4-second sync delay */}
           {videoLoading && (
             <div className="absolute inset-0 bg-burgundy flex items-center justify-center z-10">
@@ -777,7 +777,7 @@ export const MovementDisplay = memo(function MovementDisplay({ item, isPaused = 
       <div
         ref={scrollContainerRef}
         // Mobile: flex-1 (takes remaining space), Desktop (lg): h-full (absolute sibling to video)
-        className="flex-1 lg:h-full overflow-y-auto px-4 lg:px-8 py-8 lg:py-16 flex items-start justify-center"
+        className="flex-1 lg:h-full overflow-y-auto px-4 lg:px-8 py-8 lg:py-16 flex items-start justify-center playback-narrative"
         style={{ scrollBehavior: 'auto' }}
       >
         <div className="max-w-4xl w-full">
