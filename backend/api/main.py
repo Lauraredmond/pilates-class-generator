@@ -65,7 +65,14 @@ app.add_middleware(
         "http://localhost:5174",  # Vite dev alternate
         "https://basslinemvp.netlify.app",  # Netlify production
     ],
-    allow_origin_regex=r"https://.*\.netlify\.app",  # Netlify preview deployments
+    # Allow: Netlify preview deploys, AND local-network dev origins so a phone on
+    # the same Wi-Fi can hit the Vite dev server (e.g. http://192.168.0.26:5173).
+    # Covers 192.168.x.x, 10.x.x.x, 172.16-31.x.x and *.local on the Vite ports.
+    allow_origin_regex=(
+        r"https://.*\.netlify\.app"
+        r"|http://(192\.168\.\d{1,3}\.\d{1,3}|10\.\d{1,3}\.\d{1,3}\.\d{1,3}"
+        r"|172\.(1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3}|[\w-]+\.local):(5173|5174|3000)"
+    ),
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
