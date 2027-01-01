@@ -1,14 +1,12 @@
 /**
  * GeneratedResults Component
- * Modal to display auto-generated class results with tabbed interface
- * Tabs: Sequence (Music and Meditation tabs hidden as of 2025-12-11)
+ * Modal to display the auto-generated class sequence.
+ * (Music and Meditation tabs retired; only the sequence is shown.)
  */
 
 import { useState } from 'react';
 import { Button } from '../../ui/Button';
 import { SequenceResultsTab } from './SequenceResultsTab';
-import { MusicResultsTab } from './MusicResultsTab';
-import { MeditationResultsTab } from './MeditationResultsTab';
 import { CompleteClass } from '../../../services/classAssembly';
 
 export interface SequenceResult {
@@ -65,7 +63,6 @@ interface GeneratedResultsProps {
   isRegenerating?: boolean;
 }
 
-type TabType = 'sequence' | 'music' | 'meditation';
 
 export function GeneratedResults({
   results,
@@ -74,54 +71,7 @@ export function GeneratedResults({
   onCancel,
   isRegenerating = false,
 }: GeneratedResultsProps) {
-  const [activeTab, setActiveTab] = useState<TabType>('sequence');
   const [isAccepting, setIsAccepting] = useState(false);
-
-  const tabs: Array<{ id: TabType; label: string; icon: JSX.Element }> = [
-    {
-      id: 'sequence',
-      label: 'Sequence',
-      icon: (
-        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={2}
-            d="M4 6h16M4 12h16M4 18h16"
-          />
-        </svg>
-      ),
-    },
-    // Music and Meditation tabs hidden per user request (2025-12-11)
-    // {
-    //   id: 'music',
-    //   label: 'Music',
-    //   icon: (
-    //     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-    //       <path
-    //         strokeLinecap="round"
-    //         strokeLinejoin="round"
-    //         strokeWidth={2}
-    //         d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"
-    //       />
-    //     </svg>
-    //   ),
-    // },
-    // {
-    //   id: 'meditation',
-    //   label: 'Meditation',
-    //   icon: (
-    //     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-    //       <path
-    //         strokeLinecap="round"
-    //         strokeLinejoin="round"
-    //         strokeWidth={2}
-    //         d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-    //       />
-    //     </svg>
-    //   ),
-    // },
-  ];
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm px-4 pb-24 md:pb-4">
@@ -130,12 +80,9 @@ export function GeneratedResults({
         <div className="p-6 border-b border-cream/30">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-2xl font-bold text-cream mb-1">
+              <h2 className="text-2xl font-bold text-cream">
                 Your Auto-Generated Class
               </h2>
-              <p className="text-sm text-cream/60">
-                Review the generated sequence
-              </p>
             </div>
             <button
               onClick={onCancel}
@@ -158,29 +105,9 @@ export function GeneratedResults({
           </div>
         </div>
 
-        {/* Tabs */}
-        <div className="flex border-b border-cream/30 px-6">
-          {tabs.map((tab) => (
-            <button
-              key={tab.id}
-              onClick={() => setActiveTab(tab.id)}
-              className={`flex items-center gap-2 px-6 py-4 border-b-2 transition-smooth ${
-                activeTab === tab.id
-                  ? 'border-cream text-cream'
-                  : 'border-transparent text-cream/60 hover:text-cream'
-              }`}
-            >
-              {tab.icon}
-              <span className="font-semibold">{tab.label}</span>
-            </button>
-          ))}
-        </div>
-
-        {/* Tab Content */}
+        {/* Content — only the sequence is shown (music/meditation tabs retired) */}
         <div className="flex-1 overflow-y-auto p-6">
-          {activeTab === 'sequence' && <SequenceResultsTab data={results.sequence} />}
-          {activeTab === 'music' && <MusicResultsTab data={results.music} />}
-          {activeTab === 'meditation' && <MeditationResultsTab data={results.meditation} />}
+          <SequenceResultsTab data={results.sequence} />
         </div>
 
         {/* Modal Footer */}
